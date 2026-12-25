@@ -10,3 +10,5 @@ Audio: forest birds, Department of Conservation NZ, CC BY 4.0, https://commons.w
 Surf: Luftrum, CC BY 3.0, https://commons.wikimedia.org/wiki/File:Oceanwavescrushing.ogg; https://creativecommons.org/licenses/by/3.0/
 Fire: CC0, https://commons.wikimedia.org/wiki/File:Fire_Crackle.wav (transcoded to Ogg).
 Original project contributions: CC0 1.0.
+
+Creek sound: original non-musical procedural turbulence, locally synthesised using Web Audio.

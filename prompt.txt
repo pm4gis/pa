@@ -18,3 +18,7 @@ Te Ara — communal gardens: https://teara.govt.nz/en/artwork/40893/communal-gar
 DOC — native coastal plants: https://www.doc.govt.nz/nature/native-plants/canterbury-native-plants/native-plants-natural-to-coastal-areas/
 DOC — pīngao: https://www.doc.govt.nz/pikao
 DOC — harakeke: https://www.doc.govt.nz/nature/native-plants/harakeke-flax/
+
+Additional scene quality: Use named indigenous plants rather than stock generic trees. Group coastal shrubs, native canopy and streamside vegetation by ecological niche. Keep wild vegetation native-only and treat historically relevant cultivated crops separately. Use texture mipmaps, anisotropic filtering, anti-aliased silhouettes and distance-filtered normal detail to reduce moiré. Check the guided walking route against fences, buildings, tall vegetation and working areas. Mix sound spatially with relative shoreline, water, forest and hearth distances; respect browser gesture requirements and visitor sound settings.
+
+Māra kai: consult historical garden research before placing crops. Represent small irregular kūmara mounds and compact foliage, sand and gravel soil amendment, drainage and practical low shelter or garden edges. Distinguish cultivated food plants from native wild vegetation. Generalise the arrangement, avoiding ceremonial markers or iwi-specific representations. Sources: https://teara.govt.nz/en/gardens/page-1 and https://teara.govt.nz/en/kumara/page-2 .

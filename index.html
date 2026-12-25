@@ -1,1 +1,71 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Explore a small illustrative coastal pā in interactive 3D."><link rel="canonical" href="https://pa.pm4gis.nz/"><link rel="icon" href="favicon.svg"><title>Pā | A coastal settlement</title><style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#a5b1b8;color:white;font:14px system-ui,sans-serif}canvas{display:block;touch-action:none}#menu-toggle{position:fixed;top:calc(14px + env(safe-area-inset-top));left:14px;z-index:12;display:flex;align-items:center;gap:10px;background:#172b33ef;color:white;border:1px solid #ffffff30;border-radius:10px;padding:10px 14px;cursor:pointer;font:inherit;box-shadow:0 3px 16px #0004}#menu-toggle svg{width:22px;height:22px}#panel{position:fixed;top:calc(66px + env(safe-area-inset-top));left:14px;width:min(290px,calc(100vw - 28px));max-height:calc(100dvh - 110px);overflow:auto;display:grid;padding:8px;gap:2px;background:#162a31ed;border:1px solid #ffffff30;border-radius:12px;box-shadow:0 12px 45px #0005;z-index:11;box-sizing:border-box}#panel[hidden]{display:none}#panel button,#panel a{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;border:0;border-radius:7px;background:transparent;color:#fff;text-align:left;padding:8px 12px;cursor:pointer;font:inherit;text-decoration:none}#panel button:hover,#panel a:hover,#panel button:focus-visible,#panel a:focus-visible{background:#ffffff1b}#panel small{color:#c6d4d7;font-size:12px}#panel span{font-weight:600}#panel h2{margin:5px 12px 2px;font-size:12px;color:#a8bcbd;text-transform:uppercase;letter-spacing:.08em}#status{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));background:#172b33bb;border-radius:8px;padding:8px 12px;font-size:12px;max-width:85vw}#loading{position:fixed;inset:0;background:#172a32;display:grid;place-content:center;text-align:center;z-index:20;font-size:20px}#loading small{font-size:12px;opacity:.8;margin-top:8px}#loading[hidden]{display:none}</style><script type="importmap">{"imports":{"three":"./vendor/build/three.module.js","three/addons/":"./vendor/addons/"}}</script></head><body><button id="menu-toggle" aria-expanded="false" aria-controls="panel" aria-label="Tahua / Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Tahua <small> / Menu</small></span></button><nav id="panel" aria-label="Tahua / Menu" hidden><h2>Pā · Coastal settlement</h2><button data-view="0"><span>Tātahi</span><small>Beach</small></button><button data-view="1"><span>Roto i te pā</span><small>Inside the pā</small></button><button data-view="2"><span>Tirohanga whānui</span><small>Overview</small></button><button data-view="3"><span>Ahi tunu kai</span><small>Cooking fire</small></button><button data-view="4"><span>Māra kai</span><small>Food garden</small></button><button data-view="5"><span>Awa iti</span><small>Stream</small></button><button id="tour" aria-pressed="false"><span>Haerenga</span><small>Guided tour</small></button><button id="sound" aria-pressed="false"><span>Oro</span><small>Sound off</small></button><a href="about.html"><span>Mō tēnei kaupapa</span><small>About</small></a></nav><div id="status">Pā · Coastal settlement</div><div id="loading">Loading the coastal landscape<small id="progress">Preparing 3D assets.</small></div><script type="module" src="three-pilot.js"></script></body></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Explore a small illustrative coastal pā in interactive 3D."><link rel="canonical" href="https://pa.pm4gis.nz/"><link rel="icon" href="favicon.svg"><title>Pā | A coastal settlement</title><style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#a5b1b8;color:white;font:14px system-ui,sans-serif}canvas{display:block;touch-action:none}#menu-toggle{position:fixed;top:calc(14px + env(safe-area-inset-top));left:14px;z-index:12;display:flex;align-items:center;gap:10px;background:#172b33ef;color:white;border:1px solid #ffffff30;border-radius:10px;padding:10px 14px;cursor:pointer;font:inherit;box-shadow:0 3px 16px #0004}#menu-toggle svg{width:22px;height:22px}#panel{position:fixed;top:calc(66px + env(safe-area-inset-top));left:14px;width:min(290px,calc(100vw - 28px));max-height:calc(100dvh - 110px);overflow:auto;display:grid;padding:8px;gap:2px;background:#162a31ed;border:1px solid #ffffff30;border-radius:12px;box-shadow:0 12px 45px #0005;z-index:11;box-sizing:border-box}#panel[hidden]{display:none}#panel button,#panel a{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;border:0;border-radius:7px;background:transparent;color:#fff;text-align:left;padding:8px 12px;cursor:pointer;font:inherit;text-decoration:none}#panel button:hover,#panel a:hover,#panel button:focus-visible,#panel a:focus-visible{background:#ffffff1b}#panel small{color:#c6d4d7;font-size:12px}#panel span{font-weight:600}#panel h2{margin:5px 12px 2px;font-size:12px;color:#a8bcbd;text-transform:uppercase;letter-spacing:.08em}#status{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));background:#172b33bb;border-radius:8px;padding:8px 12px;font-size:12px;max-width:85vw}#loading{position:fixed;inset:0;background:#172a32;display:grid;place-content:center;text-align:center;z-index:20;font-size:20px}#loading small{font-size:12px;opacity:.8;margin-top:8px}#loading[hidden]{display:none}</style><script type="importmap">{"imports":{"three":"./vendor/build/three.module.js","three/addons/":"./vendor/addons/"}}</script></head><body><!-- Replace the existing menu-toggle and panel with this fragment; retain the viewer's
+     remaining #status, #loading, importmap and main script. CSS is intentionally scoped. -->
+<style id="menu-v4-style">
+ #menu-toggle{display:flex;align-items:center;gap:10px;min-height:46px;padding:9px 13px;background:#14272fee;border-color:#c1d7da33}
+ #menu-toggle span{font-size:15px;font-weight:650;line-height:1.2}
+ #menu-toggle small{font-size:12px;font-weight:500;color:#ccdbde}
+ #panel{width:min(360px,calc(100vw - 24px));padding:12px;gap:9px;border-radius:15px;max-height:calc(100dvh - 90px - env(safe-area-inset-bottom));background:#132931f5;color:#eff7f5;scrollbar-width:thin}
+ #panel[hidden]{display:none!important}
+ #panel .menu-title{margin:2px 6px 4px;font-size:16px;font-weight:650;letter-spacing:.01em;color:#eef6f4;text-transform:none}
+ #panel .menu-subtitle{margin:1px 6px 4px;color:#b6cdce;font-size:12px;line-height:1.35}
+ #panel .menu-section{margin:0;border:0;border-top:1px solid #e1efef20;padding:8px 0 0;min-width:0}
+ #panel .menu-section h2{margin:1px 6px 7px;color:#afc7c7;font-size:11px;letter-spacing:.06em;text-transform:uppercase;font-weight:650}
+ #panel .view-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+ #panel .view-grid button,#panel .menu-actions button,#panel .menu-actions a{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;background:#d9f4f00b;border:1px solid #d9f4f014;border-radius:9px;min-height:54px;padding:8px 10px;line-height:1.2;box-sizing:border-box}
+ #panel .view-grid button span,#panel .menu-actions button span,#panel .menu-actions a span{font-size:13px;font-weight:650}
+ #panel .view-grid button small,#panel .menu-actions button small,#panel .menu-actions a small{font-size:11.5px;color:#c2d2d2;font-weight:400}
+ #panel .view-grid button:hover,#panel .menu-actions button:hover,#panel .menu-actions a:hover{background:#d9f4f01d}
+ #panel .view-grid button:focus-visible,#panel .menu-actions button:focus-visible,#panel .menu-actions a:focus-visible,#menu-toggle:focus-visible{outline:2px solid #f5d6a0;outline-offset:2px}
+ #panel .menu-actions{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+ #panel #tour[aria-pressed="true"],#panel #sound[aria-pressed="true"]{background:#597a66a6;border-color:#9ac6a88f}
+ #panel .menu-about{display:block;width:100%}
+ #panel .menu-about a{display:flex;flex-direction:row;align-items:center;justify-content:space-between;min-height:44px;padding:6px 10px}
+ #panel .menu-about a span{font-size:13px}
+ #panel .menu-about a small{font-size:12px}
+ @media(max-width:520px){
+   #menu-toggle{left:12px;top:calc(10px + env(safe-area-inset-top));min-height:44px}
+   #panel{top:calc(61px + env(safe-area-inset-top));left:12px;width:min(330px,calc(100vw - 24px));padding:9px;gap:6px;max-height:calc(100dvh - 78px - env(safe-area-inset-bottom))}
+   #panel .view-grid button,#panel .menu-actions button{min-height:48px;padding:6px 8px}
+   #panel .menu-section{padding-top:6px}
+ }
+ @media(max-height:480px){#panel{max-height:calc(100dvh - 75px - env(safe-area-inset-bottom))}}
+</style>
+<button id="menu-toggle" type="button" aria-expanded="false" aria-controls="panel" aria-label="Tahua / Menu">
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+ <span><span lang="mi">Tahua</span> <small>/ Menu</small></span>
+</button>
+<nav id="panel" aria-label="Tahua / Menu" hidden>
+ <div>
+  <div class="menu-title"><span lang="mi">Pā</span> | Coastal settlement</div>
+  <p class="menu-subtitle">Choose a viewpoint or explore at walking pace.</p>
+ </div>
+ <section class="menu-section" aria-labelledby="menu-explore">
+  <h2 id="menu-explore"><span lang="mi">Te pā</span> / Settlement</h2>
+  <div class="view-grid">
+   <button type="button" data-view="2"><span lang="mi">Tirohanga whānui</span><small>Overview</small></button>
+   <button type="button" data-view="1"><span lang="mi">Roto i te pā</span><small>Inside the pā</small></button>
+   <button type="button" data-view="4"><span lang="mi">Māra kai</span><small>Food garden</small></button>
+   <button type="button" data-view="3"><span lang="mi">Ahi tunu kai</span><small>Cooking fire</small></button>
+  </div>
+ </section>
+ <section class="menu-section" aria-labelledby="menu-environment">
+  <h2 id="menu-environment"><span lang="mi">Te taiao</span> / Coast and stream</h2>
+  <div class="view-grid">
+   <button type="button" data-view="0"><span lang="mi">Tātahi</span><small>Beach</small></button>
+   <button type="button" data-view="5"><span lang="mi">Awa iti</span><small>Stream</small></button>
+   <button type="button" data-view="6"><span lang="mi">Waka me te hao ika</span><small>Shore work</small></button>
+  </div>
+ </section>
+ <section class="menu-section" aria-labelledby="menu-experience">
+  <h2 id="menu-experience"><span lang="mi">Haerenga me te oro</span> / Tour &amp; sound</h2>
+  <div class="menu-actions">
+   <button id="tour" type="button" aria-pressed="false"><span lang="mi">Haerenga</span><small>Guided tour</small></button>
+   <button id="sound" type="button" aria-pressed="false"><span lang="mi">Oro</span><small>Tap for sound</small></button>
+  </div>
+ </section>
+ <section class="menu-section menu-about" aria-labelledby="menu-about">
+  <h2 id="menu-about"><span lang="mi">Mō te kaupapa</span> / Information</h2>
+  <a href="about.html"><span lang="mi">Mō tēnei kaupapa</span><small>About the project</small></a>
+ </section>
+</nav>
+<style>#tour-welcome{color:#eff7f5;border:1px solid #9bb7ba66;background:#142c35f5;border-radius:16px;padding:24px;width:min(380px,calc(100vw - 64px));box-shadow:0 16px 80px #0008;text-align:left;box-sizing:border-box}#tour-welcome::backdrop{background:#0c1a2169;backdrop-filter:blur(2px)}#tour-welcome h1{font-size:25px;margin:0 0 8px}#tour-welcome h1 small{display:block;font-size:14px;font-weight:500;color:#b5d0d0;margin-top:6px}#tour-welcome p{line-height:1.45;color:#d2e1e0;font-size:14px}#tour-welcome .welcome-actions{display:grid;gap:8px;margin-top:18px}#tour-welcome button{min-height:45px;border:1px solid #bdd1cd55;border-radius:9px;font-weight:600;background:#31545a;color:white;text-align:left;padding:12px}#tour-welcome button.secondary{background:#203940}#tour-welcome button small{display:block;font-size:12px;font-weight:400;color:#d2e3e2}</style><dialog id="tour-welcome" aria-labelledby="welcome-title"><h1 id="welcome-title">Nau mai, haere mai<small>Welcome to Pā</small></h1><p>Explore the coastal settlement on a gentle guided walk, or choose your own viewpoint.</p><div class="welcome-actions"><button id="welcome-tour" type="button">Haerenga ārahi<small>Start the guided tour</small></button><button id="welcome-explore" type="button" class="secondary">Tirotiro<small>Explore freely</small></button></div></dialog><div id="loading">Loading the coastal landscape<small id="progress">Preparing 3D assets.</small></div><script type="module" src="three-pilot.js"></script></body></html>

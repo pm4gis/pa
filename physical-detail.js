@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 export async function physicalGround(loader,mat,mobile){
  const names=['sand','soil','gravelgrey','leaflitter','mud','grass'];
- const maps=await Promise.all(names.map(n=>loader.loadAsync('scan-'+n+'.png')));const contact=await loader.loadAsync('pa-contact-v3.jpg');contact.colorSpace=THREE.NoColorSpace;
+ const maps=await Promise.all(names.map(n=>loader.loadAsync('scan-'+n+'.png')));const contact=await loader.loadAsync('pa-contact-v4.jpg');contact.colorSpace=THREE.NoColorSpace;
  for(const t of maps){t.colorSpace=THREE.NoColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=mobile?2:8;}
  mat.onBeforeCompile=shader=>{
   names.forEach((n,i)=>shader.uniforms['paScan'+i]={value:maps[i]});shader.uniforms.paContact={value:contact};
@@ -12,32 +12,40 @@ export async function physicalGround(loader,mat,mobile){
   vec4 paLayer(sampler2D tex,vec2 p,float scale){
    vec2 q=mat2(.81,-.586,.586,.81)*p;
    float f=smoothstep(.15,.86,.5+.25*sin(p.x*.42+p.y*.31)+.21*sin(p.x*.16-p.y*.24));
-   vec4 a=texture2D(tex,p/scale),b=texture2D(tex,q/scale+vec2(.313,.189));
+   vec4 a=texture2D(tex,p/scale,.55),b=texture2D(tex,q/scale+vec2(.313,.189),.55);
    return mix(a,b,f);
   }`)
   .replace('#include <map_fragment>',`#include <map_fragment>
    vec2 p=vPaPhysical.xz;float v=-p.y;float dist=distance(cameraPosition,vPaPhysical);
    float seaBlend=1.-smoothstep(12.,29.,v);
-   float wet=1.-smoothstep(.05,.50,vPaPhysical.y);
+   float wet=1.-smoothstep(.055,.58,vPaPhysical.y);
    float stream=-62.+3.6*sin(v*.055)+2.2*sin(v*.178);
    float moist=(1.-smoothstep(1.4,4.6,abs(p.x-stream)))*smoothstep(-3.,2.,v);
    float gravel=smoothstep(.25,.76,.5+.25*sin(p.x*.57+v*.38)+.16*sin(p.x*.79-v*.48))*seaBlend*.86;
    float wild=smoothstep(22.,38.,v)*smoothstep(.20,.83,.5+.27*sin(p.x*.19-v*.2)+.15*sin(p.x*.45+v*.57));
-   vec4 sand=paLayer(paScan0,p,1.38),earth=paLayer(paScan1,p,1.20),stones=paLayer(paScan2,p,1.08),leaf=paLayer(paScan3,p,1.32),mud=paLayer(paScan4,p,1.18),grass=paLayer(paScan5,p,1.58);
-   vec4 paMicro=mix(earth,sand,seaBlend);paMicro=mix(paMicro,stones,gravel);
-   paMicro=mix(paMicro,mix(leaf,grass,.55),wild*.72);paMicro=mix(paMicro,mud,max(moist,wet*seaBlend)*.72);
-   float paFade=1.-smoothstep(8.,34.,dist);
-   diffuseColor.rgb*=1.+clamp((paMicro.r-.5)*1.75,-.48,.48)*paFade;
-   diffuseColor.rgb*=mix(1.,.79,max(moist,wet*seaBlend));
- float contact=texture2D(paContact,vec2((p.x+78.)/156.,(v+25.)/125.)).r;diffuseColor.rgb*=mix(.42,1.,contact);`)
+   float pixel=max(length(dFdx(p)),length(dFdy(p)));float paFade=(1.-smoothstep(7.,25.,dist))*(1.-smoothstep(.014,.11,pixel));
+   vec4 paMicro=vec4(.5,.5,.5,.9);
+   if(paFade>.02){
+    if(seaBlend>.99)paMicro=paLayer(paScan0,p,1.38);
+    else if(seaBlend<.01)paMicro=paLayer(paScan1,p,1.20);
+    else paMicro=mix(paLayer(paScan1,p,1.20),paLayer(paScan0,p,1.38),seaBlend);
+    if(gravel>.04)paMicro=mix(paMicro,paLayer(paScan2,p,1.08),gravel);
+    if(wild>.05)paMicro=mix(paMicro,mix(paLayer(paScan3,p,1.32),paLayer(paScan5,p,1.58),.55),wild*.72);
+    float mud=max(moist,wet*seaBlend)*.72;if(mud>.04)paMicro=mix(paMicro,paLayer(paScan4,p,1.18),mud);
+   }
+   diffuseColor.rgb*=1.+clamp((paMicro.r-.5)*1.40,-.35,.35)*paFade;
+   diffuseColor.rgb*=mix(1.,.62,max(moist*.80,wet*seaBlend));
+ float contact=texture2D(paContact,vec2((p.x+78.)/156.,(v+25.)/125.)).r;diffuseColor.rgb*=mix(.74,1.,contact);`)
    .replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
    roughnessFactor=mix(roughnessFactor,clamp(paMicro.a,.43,1.),paFade*.86);
-   roughnessFactor=mix(roughnessFactor,.55,max(moist,wet*seaBlend)*.63);`)
+   roughnessFactor=mix(roughnessFactor,.38,max(moist*.75,wet*seaBlend)*.82);`)
    .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
-    vec2 relief=(paMicro.gb*2.-1.)*paFade*1.07;
-    normal=normalize(normal+mat3(viewMatrix)*vec3(relief.x,0.,-relief.y));`);
+    vec2 relief=(paMicro.gb*2.-1.)*paFade*.82;
+    normal=normalize(normal+mat3(viewMatrix)*vec3(relief.x,0.,-relief.y));`)
+  .replace('#include <lights_fragment_end>',`#include <lights_fragment_end>
+   reflectedLight.directDiffuse*=mix(.25,1.,contact);reflectedLight.directSpecular*=mix(.23,1.,contact);`);
  };
- mat.customProgramCacheKey=()=> 'pa-physical-terrain-v3';return mat;
+ mat.customProgramCacheKey=()=> 'pa-physical-terrain-v4';return mat;
 }
 // Genuine scan microdetail for materials that are often viewed from 1–3 metres away.
 export async function architectureLookdev(loader){
@@ -60,20 +68,22 @@ export async function architectureLookdev(loader){
    .replace('#include <map_fragment>',`#include <map_fragment>
     vec3 p=vPaSurface;
     vec3 norm=normalize(cross(dFdx(p),dFdy(p)));vec3 w=pow(abs(norm),vec3(4.));w/=max(.001,w.x+w.y+w.z);
-    vec4 texX=texture2D(paDetailMap,vec2(p.z*3.2,p.y*.91));
-    vec4 texY=texture2D(paDetailMap,p.xz*2.1);
-    vec4 texZ=texture2D(paDetailMap,vec2(p.x*3.2,p.y*.91));
-    vec4 paTex=texX*w.x+texY*w.y+texZ*w.z;
-    float paFade=1.-smoothstep(7.,25.,distance(cameraPosition,p));
+    float footprint=max(length(dFdx(p)),length(dFdy(p)));float paFade=(1.-smoothstep(5.,20.,distance(cameraPosition,p)))*(1.-smoothstep(.009,.06,footprint));
+    vec4 paTex=vec4(.5,.5,.5,1.);
+    if(paFade>.02){
+    vec4 texX=texture2D(paDetailMap,vec2(p.z*2.3,p.y*.85),.55);
+    vec4 texY=texture2D(paDetailMap,p.xz*1.7,.55);
+    vec4 texZ=texture2D(paDetailMap,vec2(p.x*2.3,p.y*.85),.55);
+    paTex=texX*w.x+texY*w.y+texZ*w.z;}
     float stain=paNoise(p*.88);
     float baseWeather=1.-smoothstep(.45,1.5,p.y);
     float patina=mix(.82,1.07,clamp(stain,0.,1.));
     diffuseColor.rgb*=patina*(1.+clamp((paTex.r-.5)*1.05,-.32,.32)*paFade)*(1.-baseWeather*.22*paMatType);
     `)
    .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
-    vec2 detail=(paTex.gb*2.-1.)*paFade*.23;
+    vec2 detail=(paTex.gb*2.-1.)*paFade*.16;
     normal=normalize(normal+vec3(detail.x,detail.y,0.));`);
   };
-  mat.customProgramCacheKey=()=>isWood?'pa-weather-wood-v3':'pa-weather-reed-v3';
+  mat.customProgramCacheKey=()=>isWood?'pa-weather-wood-v4':'pa-weather-reed-v4';
  };
 }

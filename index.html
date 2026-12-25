@@ -34,6 +34,17 @@
  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
  <span><span lang="mi">Tahua</span> <small>/ Menu</small></span>
 </button>
+
+<style id="phone-look-style">
+#phone-tools{position:fixed;top:calc(10px + env(safe-area-inset-top));right:12px;z-index:13;display:flex;align-items:flex-end;flex-direction:column;gap:5px;max-width:calc(100vw - 170px)}
+#phone-tools[hidden],#phone-tools [hidden],#panel #menu-phone-look[hidden],#tour-welcome #welcome-motion-tour[hidden]{display:none!important}
+#phone-tools button{background:#14272fee;color:#eff7f5;border:1px solid #c1d7da55;border-radius:10px;padding:9px 12px;min-height:44px;min-width:44px;font:600 12px system-ui;cursor:pointer;box-shadow:0 3px 16px #0003}
+#phone-tools button[aria-pressed="true"],#panel #menu-phone-look[aria-pressed="true"]{background:#597a66e0;border-color:#9ac6a8a8}
+#phone-look-status{font:12px/1.4 system-ui;color:#eff7f5;background:#14272fe8;border-radius:8px;padding:8px;max-width:164px;text-align:right}
+#phone-tools button:focus-visible{outline:2px solid #f5d6a0;outline-offset:2px}
+</style>
+<div id="phone-tools" hidden aria-label="Phone motion controls"><button id="phone-look-toggle" type="button" aria-pressed="false" aria-label="Turn phone motion look on or off">Phone look</button><button id="phone-recenter" type="button" hidden>Recenter</button><small id="phone-look-status" role="status" hidden></small></div>
+
 <nav id="panel" aria-label="Tahua / Menu" hidden>
  <div>
   <div class="menu-title"><span lang="mi">Pā</span> | Coastal settlement</div>
@@ -63,6 +74,7 @@
    <button id="tour" type="button" aria-pressed="false"><span lang="mi">Hīkoi</span><small>Walking tour</small></button>
    <button id="flytour" type="button" aria-pressed="false"><span lang="mi">Haerenga ā-rangi</span><small>Flythrough</small></button>
    <button id="sound" type="button" aria-pressed="true"><span lang="mi">Oro</span><small>Sound on</small></button>
+   <button id="menu-phone-look" type="button" aria-pressed="false" hidden><span lang="mi">Tirohanga</span><small>Turn phone to look around</small></button>
   </div>
  </section>
  <section class="menu-section menu-about" aria-labelledby="menu-about">
@@ -70,7 +82,7 @@
   <a href="about.html"><span lang="mi">Mō tēnei kaupapa</span><small>About the project</small></a>
  </section>
 </nav>
-<style>#tour-welcome{color:#eff7f5;border:1px solid #9bb7ba66;background:#142c35f5;border-radius:16px;padding:24px;width:min(380px,calc(100vw - 64px));box-shadow:0 16px 80px #0008;text-align:left;box-sizing:border-box}#tour-welcome::backdrop{background:#0c1a2169;backdrop-filter:blur(2px)}#tour-welcome h1{font-size:25px;margin:0 0 8px}#tour-welcome h1 small{display:block;font-size:14px;font-weight:500;color:#b5d0d0;margin-top:6px}#tour-welcome p{line-height:1.45;color:#d2e1e0;font-size:14px}#tour-welcome .welcome-actions{display:grid;gap:8px;margin-top:18px}#tour-welcome button{min-height:45px;border:1px solid #bdd1cd55;border-radius:9px;font-weight:600;background:#31545a;color:white;text-align:left;padding:12px}#tour-welcome button.secondary{background:#203940}#tour-welcome button small{display:block;font-size:12px;font-weight:400;color:#d2e3e2}</style><dialog id="tour-welcome" aria-labelledby="welcome-title"><h1 id="welcome-title">Nau mai, haere mai<small>Welcome to Pā</small></h1><p>Explore the coastal settlement on a gentle guided walk, or choose your own viewpoint.</p><div class="welcome-actions"><button id="welcome-tour" type="button">Haerenga ārahi<small>Start the guided tour</small></button><button id="welcome-explore" type="button" class="secondary">Tirotiro<small>Explore freely</small></button></div></dialog><div id="loading">Loading the coastal landscape<small id="progress">Preparing 3D assets.</small></div><script type="module" src="three-pilot.js?v=5.1.3"></script></body></html>
+<style>#tour-welcome{color:#eff7f5;border:1px solid #9bb7ba66;background:#142c35f5;border-radius:16px;padding:24px;width:min(380px,calc(100vw - 64px));box-shadow:0 16px 80px #0008;text-align:left;box-sizing:border-box}#tour-welcome::backdrop{background:#0c1a2169;backdrop-filter:blur(2px)}#tour-welcome h1{font-size:25px;margin:0 0 8px}#tour-welcome h1 small{display:block;font-size:14px;font-weight:500;color:#b5d0d0;margin-top:6px}#tour-welcome p{line-height:1.45;color:#d2e1e0;font-size:14px}#tour-welcome .welcome-actions{display:grid;gap:8px;margin-top:18px}#tour-welcome button{min-height:45px;border:1px solid #bdd1cd55;border-radius:9px;font-weight:600;background:#31545a;color:white;text-align:left;padding:12px}#tour-welcome button.secondary{background:#203940}#tour-welcome button small{display:block;font-size:12px;font-weight:400;color:#d2e3e2}</style><dialog id="tour-welcome" aria-labelledby="welcome-title"><h1 id="welcome-title">Nau mai, haere mai<small>Welcome to Pā</small></h1><p>Explore the coastal settlement on a gentle guided walk, or choose your own viewpoint.</p><div class="welcome-actions"><button id="welcome-tour" type="button">Haerenga ārahi<small>Start the guided tour</small></button><button id="welcome-motion-tour" type="button" hidden>Phone motion tour<small>Turn your phone to look around as you walk</small></button><button id="welcome-explore" type="button" class="secondary">Tirotiro<small>Explore freely</small></button></div></dialog><div id="loading">Loading the coastal landscape<small id="progress">Preparing 3D assets.</small></div><script type="module" src="three-pilot.js?v=5.1.4"></script></body></html>
 
 
 

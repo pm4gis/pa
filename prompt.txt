@@ -34,3 +34,5 @@ Experience refinement: use gentle 5 pm lighting, selected taller emergent native
 Compose the settlement densely within its original extent, with small varied whare, practical working artifacts, layered native woodland and irregular understorey. Keep verified pedestrian clearance and a smooth bird-like flight that alternates overview and close detail.
 
 For the bird-like flythrough, use a forward-facing view along the route, moderate banking, low passes whenever clear, a pace of about 5.5 m/s and brief glances toward features ahead.
+
+On supported phones/tablets offer optional local gyroscope/device orientation look, with explicit user permission and a Recenter action. Apply relative orientation only to the rendered camera so the scripted walking, flight and feature orbits continue unchanged. Keep touch and keyboard controls available.

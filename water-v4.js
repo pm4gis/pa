@@ -47,7 +47,9 @@ export function makeWaterMaterial(stream=false){
    .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
     vec2 sl=paRipples(vPaWater.xz);
     normal=normalize(normal+mat3(viewMatrix)*vec3(sl.x,0.,sl.y));
-   `);
+   `)
+   .replace('#include <opaque_fragment>',`vec3 waterBody=mix(vec3(.028,.112,.205),vec3(.105,.151,.128),shallow*.75);vec3 creekBody=mix(vec3(.035,.087,.075),vec3(.125,.13,.085),channel*.70);outgoingLight=mix(outgoingLight,mix(waterBody,creekBody,paIsStream)*1.55,mix(.58,.44,paIsStream));
+   #include <opaque_fragment>`);
  };
  mat.customProgramCacheKey=()=>stream?'pa-stream-filtered-v4':'pa-harbour-filtered-v4';
  return mat;

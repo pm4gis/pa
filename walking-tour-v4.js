@@ -34,6 +34,8 @@ export function makeWalkingTour(land,mobile,layout=null){
   if(!/kanuka|karamu|mahoe|mamaku|rimu|totara|kahikatea|pohutukawa|kowhai/.test(key))continue;
   for(const a of set.instances||[]){const [x,,z]=a.position;if(x<-62||x>43||z<-85||z>-6)continue;let s=Math.max(...(a.scale||[1,1,1]));circle('native woody plant',x,z,Math.min(.95,Math.max(.23,s*.48)));}
  }
+ box('V5 garden',-43,-54,14.3,24.2);
+ for(const [x,z,r] of [[-37,-42,1.1],[-40,-64,1.2],[43,-60,1.1],[-15,-78,1.1],[-56,-32,.7],[-58,-64,.7],[49,-50,.7],[-27,-70,.7],[-13,-18,.6],[-32,-48,1.55],[42,-45,1.7],[-49,-77,1.55],[12,-74,1.7],[32,-68,.85],[-24,-77,.85],[-37,-29,1.05],[38,-27,.95],[-55,-20,1.1],[-13,-73,1.1],[28,-75,1],[-29.8,-37.2,1.4],[-45,-20,1.2],[44,-18,1.2],[57,-57,1.2],[-43,-68,1.0],[-26,-80,1.2],[43,-74,1.2],[-53,-19,.9],[46,-24,.9],[-40,-20,1.0]])circle('V5 native tree or shrub',x,z,r);
  const margin=.48,obstacle=(p)=>{
   let best={distance:Infinity,name:''};const test=(d,name)=>{if(d<best.distance)best={distance:d,name};};
   for(const o of boxes){const x=p.x-o.x,z=p.y-o.z,c=Math.cos(o.a),s=Math.sin(o.a),u=Math.abs(x*c+z*s)-o.hx,v=Math.abs(-x*s+z*c)-o.hz;test(Math.hypot(Math.max(0,u),Math.max(0,v))+Math.min(Math.max(u,v),0),o.name);}
@@ -106,3 +108,4 @@ export function makeWalkingTour(land,mobile,layout=null){
  }
  return {update,duration,qa,pointAt,poseAt:pose,canMove:(a,b)=>{const A=P(a.x,a.z),B=P(b.x,b.z);return safeLine(A,B)||(!safe(A)&&obstacle(B).distance>obstacle(A).distance);}};
 }
+

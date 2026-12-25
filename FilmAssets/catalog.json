@@ -1,0 +1,108 @@
+{
+  "CookingShelter": {
+    "near": "CookingShelter-near.gltf",
+    "medium": "CookingShelter-medium.gltf",
+    "far": "CookingShelter-far.gltf"
+  },
+  "Palisade": {
+    "near": "Palisade-near.gltf",
+    "medium": "Palisade-medium.gltf",
+    "far": "Palisade-far.gltf"
+  },
+  "Pataka": {
+    "near": "Pataka-near.gltf",
+    "medium": "Pataka-medium.gltf",
+    "far": "Pataka-far.gltf"
+  },
+  "Pourewa": {
+    "near": "Pourewa-near.gltf",
+    "medium": "Pourewa-medium.gltf",
+    "far": "Pourewa-far.gltf"
+  },
+  "Whare_A": {
+    "near": "Whare_A-near.gltf",
+    "medium": "Whare_A-medium.gltf",
+    "far": "Whare_A-far.gltf"
+  },
+  "Whare_B": {
+    "near": "Whare_B-near.gltf",
+    "medium": "Whare_B-medium.gltf",
+    "far": "Whare_B-far.gltf"
+  },
+  "Whare_C": {
+    "near": "Whare_C-near.gltf",
+    "medium": "Whare_C-medium.gltf",
+    "far": "Whare_C-far.gltf"
+  },
+  "Palisade_Lashings": "Palisade_Lashings.gltf",
+  "Palisade_Posts": "Palisade_Posts.gltf",
+  "Palisade_Rails": "Palisade_Rails.gltf",
+  "Firewood_Benchmark": "Firewood_Benchmark.gltf",
+  "Fish_Tuna_Drying_Rack": "Fish_Tuna_Drying_Rack.gltf",
+  "Hinaki_Woven": "Hinaki_Woven.gltf",
+  "Kete_Practical": "Kete_Practical.gltf",
+  "Landing_Rollers_Paddles": "Landing_Rollers_Paddles.gltf",
+  "Ordinary_Working_Objects": "Ordinary_Working_Objects.gltf",
+  "Shell_Midden_Scatter": "Shell_Midden_Scatter.gltf",
+  "Storage_Cover": "Storage_Cover.gltf",
+  "Waka_Tiwai": "Waka_Tiwai.gltf",
+  "Whariki_Practical": "Whariki_Practical.gltf",
+  "Mara_Brush_Screen": "Mara_Brush_Screen.gltf",
+  "Mara_Ground_Drains": "Mara_Ground_Drains.gltf",
+  "Mara_Kumara": "Mara_Kumara.gltf",
+  "Mara_Native_Margins": "Mara_Native_Margins.gltf",
+  "Mara_Potato_Optional": "Mara_Potato_Optional.gltf",
+  "karamu_mature": {
+    "near": "karamu_mature-near.gltf",
+    "medium": "karamu_mature-medium.gltf",
+    "far": "karamu_mature-far.gltf"
+  },
+  "mahoe_mature": {
+    "near": "mahoe_mature-near.gltf",
+    "medium": "mahoe_mature-medium.gltf",
+    "far": "mahoe_mature-far.gltf"
+  },
+  "ngaio_windswept": {
+    "near": "ngaio_windswept-near.gltf",
+    "medium": "ngaio_windswept-medium.gltf",
+    "far": "ngaio_windswept-far.gltf"
+  },
+  "ngaio_young": {
+    "near": "ngaio_young-near.gltf",
+    "medium": "ngaio_young-medium.gltf",
+    "far": "ngaio_young-far.gltf"
+  },
+  "kowhai_crown-v2": {
+    "medium": "kowhai_crown-v2-medium.gltf",
+    "far": "kowhai_crown-v2-far.gltf"
+  },
+  "kowhai_mature": {
+    "medium": "kowhai_mature-medium.gltf",
+    "far": "kowhai_mature-far.gltf"
+  },
+  "ti-kouka_mature": {
+    "medium": "ti-kouka_mature-medium.gltf",
+    "far": "ti-kouka_mature-far.gltf"
+  },
+  "kanuka_dense-v2": {
+    "far": "kanuka_dense-v2-far.gltf"
+  },
+  "kohekohe_mature": {
+    "far": "kohekohe_mature-far.gltf"
+  },
+  "manuka_dense-v2": {
+    "far": "manuka_dense-v2-far.gltf"
+  },
+  "taupata_mature": {
+    "far": "taupata_mature-far.gltf"
+  },
+  "wharangi_mature": {
+    "far": "wharangi_mature-far.gltf"
+  },
+  "kanuka_mature": {
+    "far": "kanuka_mature-far.gltf"
+  },
+  "manuka_mature": {
+    "far": "manuka_mature-far.gltf"
+  }
+}

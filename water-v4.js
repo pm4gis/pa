@@ -25,11 +25,11 @@ export function makeWaterMaterial(stream=false){
   vec3 ocean=mix(vec3(.018,.073,.155),vec3(.032,.125,.20),var);
   vec3 sandWater=mix(vec3(.062,.115,.122),vec3(.08,.16,.165),var);
   vec3 body=mix(ocean,sandWater,shallow*.83);body=mix(body,vec3(.15,.16,.12),edge*.52);
-  float bank=1.-smoothstep(.015,.23,depth);vec3 creek=mix(vec3(.026,.083,.068),vec3(.065,.132,.105),var);creek=mix(creek,vec3(.14,.145,.10),bank*.58);
+  float bank=1.-smoothstep(.015,.23,depth);vec3 creek=mix(vec3(.018,.068,.047),vec3(.045,.105,.080),var);creek=mix(creek,vec3(.14,.145,.10),bank*.58);
   float current=.5+.19*sin(p.y*2.33-paWaterTime*1.5+p.x*.38)+.12*sin(p.y*.84-paWaterTime*.72-p.x*1.1);
   creek*=mix(.85,1.12,current);body=mix(body,creek,paIsStream);
   vec3 L=normalize(vec3(70.,78.,135.));vec3 halfVec=normalize(V+L);float glare=pow(max(dot(N,halfVec),0.),mix(110.,65.,paIsStream))*.23;
-  float reflected=clamp(f*mix(.65,.5,paIsStream),0.,.76);
+  float reflected=clamp(f*mix(.65,.29,paIsStream),0.,.76);
   vec3 outCol=mix(body,sky,reflected)+vec3(.90,.82,.66)*glare;
   gl_FragColor=vec4(outCol,1.);
   #include <tonemapping_fragment>
@@ -50,3 +50,4 @@ export function filterSceneMaterial(mat,renderer){
  if(mat.normalScale)mat.normalScale.multiplyScalar(.87);
  if(mat.roughness!==undefined)mat.roughness=Math.max(mat.roughness,.33);
 }
+

@@ -1,0 +1,77 @@
+[
+  {
+    "file": "pa-v5.0.0-part-01.zip",
+    "bytes": 16905861,
+    "sha256": "dc207c026576e7847bf62c93d13cb909924b4aabefa1cb8d03beaf8aee957d7f"
+  },
+  {
+    "file": "pa-v5.0.0-part-02.zip",
+    "bytes": 16957664,
+    "sha256": "da432e22c018559921367ec692eb08e7b6989c5858d6297d7e53688e74db6194"
+  },
+  {
+    "file": "pa-v5.0.0-part-03.zip",
+    "bytes": 15458183,
+    "sha256": "083602ebc11f14a438f796c76b24ab8f1280909673984a9bdd0efb4188a6eb2c"
+  },
+  {
+    "file": "pa-v5.0.0-part-04.zip",
+    "bytes": 16334252,
+    "sha256": "ba1b27674cb0b1acdbd182a02cd92255e05107c2146307222ea175f7ecc9c231"
+  },
+  {
+    "file": "pa-v5.0.0-part-05.zip",
+    "bytes": 16937614,
+    "sha256": "989e7fd2e8f3cbcdb72eba2181be2999c72831e4f34cc34ff785696e76a90873"
+  },
+  {
+    "file": "pa-v5.0.0-part-06.zip",
+    "bytes": 16361971,
+    "sha256": "7ea9edcd07aa7e97bf547f95feab1d764531381888062db6fa5dfbe511462a43"
+  },
+  {
+    "file": "pa-v5.0.0-part-07.zip",
+    "bytes": 19841500,
+    "sha256": "92069a91727427cbce6dbe424c5c4cb97a995374730656aafea81649cf2dd0e5"
+  },
+  {
+    "file": "pa-v5.0.0-part-08.zip",
+    "bytes": 20265370,
+    "sha256": "4b7966c3201c27cf6b4a1b6059a09d91018f5e324515bade6323a3d4c194ab0f"
+  },
+  {
+    "file": "pa-v5.0.0-part-09.zip",
+    "bytes": 22811343,
+    "sha256": "fec41eaded8d29204b545bd33a65f64c8fe9ee3ee9cf071b93cd2abbc4109690"
+  },
+  {
+    "file": "pa-v5.0.0-part-10.zip",
+    "bytes": 19119540,
+    "sha256": "78fdf4c46d04044ab4955fdfb44f9326d34c185c4c32df9bcb23ef8e576fa501"
+  },
+  {
+    "file": "pa-v5.0.0-part-11.zip",
+    "bytes": 19561786,
+    "sha256": "c85120fda78df8d3d0491994634fc84f56d90f6e9d0b0ad829ab5c3ab4fe58f3"
+  },
+  {
+    "file": "pa-v5.0.0-part-12.zip",
+    "bytes": 21683396,
+    "sha256": "607100c3d83e286d15f79950f032b92d8cb7a809b2198c16dd0ea30c99767453"
+  },
+  {
+    "file": "pa-v5.0.0-part-13.zip",
+    "bytes": 18358079,
+    "sha256": "099bad02d2a930cf46c705957c1d869dbe9617cdcf1b2ae15fb695fba18778cc"
+  },
+  {
+    "file": "pa-v5.0.0-part-14.zip",
+    "bytes": 22650489,
+    "sha256": "c2d52b9adf9c5a3fdc645582b6ef6c1e6c0533fc370563884b73f316d6f0a00a"
+  },
+  {
+    "file": "pa-v5.0.0-part-15.zip",
+    "bytes": 9719486,
+    "sha256": "9df11cea599c2a48b99a9906386ab85c5b48280ef6f45f3237ed4d95c007f538"
+  }
+]

@@ -2,13 +2,14 @@ import * as THREE from 'three';
 export async function physicalGround(loader,mat,mobile){
  const names=['sand','soil','gravelgrey','leaflitter','mud','grass'];
  const maps=await Promise.all(names.map(n=>loader.loadAsync('scan-'+n+'.png')));const contact=await loader.loadAsync('pa-contact-v4.jpg');contact.colorSpace=THREE.NoColorSpace;
+ const colourMaps=await Promise.all(['grass','soil','sand'].map(n=>loader.loadAsync('ground-'+n+'-colour.jpg')));for(const t of colourMaps){t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=mobile?2:8;t.minFilter=THREE.LinearMipmapLinearFilter;}
  for(const t of maps){t.colorSpace=THREE.NoColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=mobile?2:8;}
  mat.onBeforeCompile=shader=>{
-  names.forEach((n,i)=>shader.uniforms['paScan'+i]={value:maps[i]});shader.uniforms.paContact={value:contact};
+  names.forEach((n,i)=>shader.uniforms['paScan'+i]={value:maps[i]});shader.uniforms.paContact={value:contact};colourMaps.forEach((t,i)=>shader.uniforms['paColour'+i]={value:t});
   shader.vertexShader=shader.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vPaPhysical;').replace('#include <begin_vertex>','#include <begin_vertex>\nvPaPhysical=position;');
   shader.fragmentShader=shader.fragmentShader.replace('#include <common>',`#include <common>
   varying vec3 vPaPhysical;
-  uniform sampler2D paScan0,paScan1,paScan2,paScan3,paScan4,paScan5,paContact;
+  uniform sampler2D paScan0,paScan1,paScan2,paScan3,paScan4,paScan5,paContact,paColour0,paColour1,paColour2;
   vec4 paLayer(sampler2D tex,vec2 p,float scale){
    vec2 q=mat2(.81,-.586,.586,.81)*p;
    float f=smoothstep(.15,.86,.5+.25*sin(p.x*.42+p.y*.31)+.21*sin(p.x*.16-p.y*.24));
@@ -33,9 +34,12 @@ export async function physicalGround(loader,mat,mobile){
     if(wild>.05)paMicro=mix(paMicro,mix(paLayer(paScan3,p,1.32),paLayer(paScan5,p,1.58),.55),wild*.72);
     float mud=max(moist,wet*seaBlend)*.72;if(mud>.04)paMicro=mix(paMicro,paLayer(paScan4,p,1.18),mud);
    }
-   diffuseColor.rgb*=1.+clamp((paMicro.r-.5)*1.40,-.35,.35)*paFade;
+   float coarse=.5+.21*sin(p.x*.053+v*.073)+.18*sin(p.x*.18-v*.11+1.7)+.11*sin(p.x*.37+v*.41);
+   float inside=1.-smoothstep(.8,1.08,length(vec2(p.x/34.,(v-44.)/22.)));float grassy=smoothstep(14.,32.,v)*smoothstep(.25,.76,coarse)*(1.-inside*.86);float plantPatch=smoothstep(.47,.77,coarse)*inside*.50;
+   vec3 actual=mix(paLayer(paColour1,p,2.15).rgb,paLayer(paColour2,p,2.3).rgb,seaBlend);actual=mix(actual,paLayer(paColour0,p,3.7).rgb*vec3(.76,1.10,.72),clamp(grassy+plantPatch,0.,1.));
+   diffuseColor.rgb=mix(diffuseColor.rgb,actual,clamp(.35*paFade+.45*grassy+.48*plantPatch,0.,.69));diffuseColor.rgb*=1.+clamp((paMicro.r-.5)*.85,-.23,.23)*paFade;
    diffuseColor.rgb*=mix(1.,.62,max(moist*.80,wet*seaBlend));
- float contact=texture2D(paContact,vec2((p.x+78.)/156.,(v+25.)/125.)).r;diffuseColor.rgb*=mix(.74,1.,contact);`)
+ float contact=texture2D(paContact,vec2((p.x+78.)/156.,(v+25.)/125.)).r;diffuseColor.rgb*=mix(.90,1.,contact);`)
    .replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
    roughnessFactor=mix(roughnessFactor,clamp(paMicro.a,.43,1.),paFade*.86);
    roughnessFactor=mix(roughnessFactor,.38,max(moist*.75,wet*seaBlend)*.82);`)
@@ -87,3 +91,6 @@ export async function architectureLookdev(loader){
   mat.customProgramCacheKey=()=>isWood?'pa-weather-wood-v4':'pa-weather-reed-v4';
  };
 }
+
+
+

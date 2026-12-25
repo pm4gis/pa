@@ -19,7 +19,7 @@ function H(x,z){let v=-z;let dx=Math.max(0,Math.abs(x)-78),dv=Math.max(0,v-100,-
 const textureLoader=new THREE.TextureLoader(),heroMap=await textureLoader.loadAsync(mobile?'pa-albedo-v3-mobile.jpg':'pa-albedo-v3.jpg');heroMap.colorSpace=THREE.SRGBColorSpace;heroMap.anisotropy=8;
 const outerMap=await textureLoader.loadAsync('pa-outer-v3.jpg');outerMap.colorSpace=THREE.SRGBColorSpace;outerMap.anisotropy=4;
 const heroMat=await physicalGround(textureLoader,new THREE.MeshStandardMaterial({map:heroMap,toneMapped:true,side:THREE.DoubleSide,roughness:.93,metalness:0,envMapIntensity:.37}),mobile);
-const outerMat=new THREE.MeshStandardMaterial({map:outerMap,toneMapped:true,side:THREE.DoubleSide,roughness:.97,metalness:0,envMapIntensity:.37});
+const outerMat=new THREE.MeshStandardMaterial({map:outerMap,vertexColors:true,toneMapped:true,side:THREE.DoubleSide,roughness:.97,metalness:0,envMapIntensity:.37});
 function terrainMesh(x0,x1,v0,v1,step,hero=false){
  const nx=Math.ceil((x1-x0)/step)+1,nv=Math.ceil((v1-v0)/step)+1,positions=[],uv=[],colors=[],idx=[];
  for(let j=0;j<nv;j++){const v=mix(v0,v1,j/(nv-1));for(let i=0;i<nx;i++){const x=mix(x0,x1,i/(nx-1));positions.push(x,H(x,-v),-v);uv.push(hero?(x+78)/156:(x+250)/500,hero?(v+25)/125:(v+25)/275);if(!hero){const d=v-shoreAt(x),n=noise(x,v),green=smooth(20,55,d)*(.50+.46*n);const dirt=new THREE.Color(.88,.80,.68),herb=new THREE.Color(.43,.60,.31);dirt.lerp(herb,green);if(Math.abs(x-creekX(v))<3.8)dirt.multiplyScalar(.72);colors.push(dirt.r,dirt.g,dirt.b);}}}
@@ -72,3 +72,4 @@ function update(t){
 update(0);
 return {H,creekX,creekWidth,shoreAt:edge,update};
 }
+

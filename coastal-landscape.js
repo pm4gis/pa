@@ -1,4 +1,4 @@
-import {groundMicro} from './realism-detail.js';
+import {physicalGround} from './physical-detail.js';
 import * as THREE from 'three';
 export async function makeCoastalLandscape(scene,mobile){
 const [meta,b,shore]=await Promise.all([fetch('ground-height.json').then(r=>r.json()),fetch('ground-height.f32').then(r=>r.arrayBuffer()),fetch('shoreline.json').then(r=>r.json())]);const field=new Float32Array(b);
@@ -9,19 +9,24 @@ const creekX=v=>-62+3.6*Math.sin(v*.055)+2.2*Math.sin(v*.178);
 const creekY=v=>.045+Math.max(0,v)*.0025, creekWidth=v=>1.05+.25*Math.sin(v*.13)+.22*noise(v,9);
 function genericH(x,v){const d=v-shoreAt(x),n=noise(x,v),crest=14+4*Math.sin(x*.039+1.4*noise(x,7));if(d<0)return d*.05;
  const sand=d*.066+(1.03+n*.65)*Math.exp(-Math.pow((d-crest)/6.2,2));const inland=1.1+.24*Math.sin(x*.063+v*.11)+.27*n;return mix(sand,inland,smooth(18,39,d));}
-function H(x,z){let v=-z;let dx=Math.max(0,Math.abs(x)-78),dv=Math.max(0,v-100,-25-v),dist=Math.max(dx,dv);let base=mix(oldH(x,v),genericH(x,v),smooth(0,26,dist));const d=Math.abs(x-creekX(v)),w=creekWidth(v);if(v>-9&&v<248&&d<7.8){let water=creekY(v),shelf=d<=w?water-.22*(1-Math.pow(d/w,2))-.009:water+.46*smooth(w,w+2.8,d);let bank=mix(shelf,base,smooth(w+2.8,7.8,d));base=Math.min(base,bank);}return base;}
-const textureLoader=new THREE.TextureLoader(),heroMap=await textureLoader.loadAsync(mobile?'pa-ground-v2-mobile.jpg':'pa-ground-v2.jpg');heroMap.colorSpace=THREE.SRGBColorSpace;heroMap.anisotropy=8;
-const outerMap=await textureLoader.loadAsync('pa-outer.jpg');outerMap.colorSpace=THREE.SRGBColorSpace;outerMap.anisotropy=4;
-const heroMat=await groundMicro(textureLoader,new THREE.MeshBasicMaterial({map:heroMap,toneMapped:true,side:THREE.DoubleSide}),mobile);
-const outerMat=new THREE.MeshBasicMaterial({map:outerMap,toneMapped:true,side:THREE.DoubleSide});
+function H(x,z){let v=-z;let dx=Math.max(0,Math.abs(x)-78),dv=Math.max(0,v-100,-25-v),dist=Math.max(dx,dv);let margin=Math.max(smooth(66,78,Math.abs(x)),smooth(87,100,v),1-smooth(-25,-16,v));let base=mix(oldH(x,v),genericH(x,v),margin);const d=Math.abs(x-creekX(v)),w=creekWidth(v);if(v>-9&&v<248&&d<7.8){let water=creekY(v),shelf=d<=w?water-.22*(1-Math.pow(d/w,2))-.009:water+.46*smooth(w,w+2.8,d);let bank=mix(shelf,base,smooth(w+2.8,7.8,d));base=Math.min(base,bank);}// Small true surface relief at local scale, suppressed under water and the outer margin.
+ const k=smooth(.16,.54,base)*(1-smooth(65,78,Math.abs(x)))*(1-smooth(89,100,v));
+ const exposed=(.45+.55*noise(x*.83,v*.62));
+ const bumps=.036*Math.sin(x*2.7+v*1.61)+.025*Math.sin(x*4.37-v*3.18)+.013*Math.sin(x*10.3+v*4.9);
+ const wash=.045*Math.sin(x*.86+v*1.27)*smooth(.12,.52,base)*(1-smooth(10,24,v-shoreAt(x)));
+ const dunePocket=.07*Math.sin(x*.81+v*.63)+.038*Math.sin(x*1.72-v*.91);const duneZone=(1-smooth(13.,28.,v-shoreAt(x)))*smooth(.22,.65,base);return base+k*exposed*(bumps+wash+duneZone*dunePocket);}
+const textureLoader=new THREE.TextureLoader(),heroMap=await textureLoader.loadAsync(mobile?'pa-albedo-v3-mobile.jpg':'pa-albedo-v3.jpg');heroMap.colorSpace=THREE.SRGBColorSpace;heroMap.anisotropy=8;
+const outerMap=await textureLoader.loadAsync('pa-outer-v3.jpg');outerMap.colorSpace=THREE.SRGBColorSpace;outerMap.anisotropy=4;
+const heroMat=await physicalGround(textureLoader,new THREE.MeshStandardMaterial({map:heroMap,toneMapped:true,side:THREE.DoubleSide,roughness:.93,metalness:0,envMapIntensity:.37}),mobile);
+const outerMat=new THREE.MeshStandardMaterial({map:outerMap,toneMapped:true,side:THREE.DoubleSide,roughness:.97,metalness:0,envMapIntensity:.37});
 function terrainMesh(x0,x1,v0,v1,step,hero=false){
  const nx=Math.ceil((x1-x0)/step)+1,nv=Math.ceil((v1-v0)/step)+1,positions=[],uv=[],colors=[],idx=[];
  for(let j=0;j<nv;j++){const v=mix(v0,v1,j/(nv-1));for(let i=0;i<nx;i++){const x=mix(x0,x1,i/(nx-1));positions.push(x,H(x,-v),-v);uv.push(hero?(x+78)/156:(x+250)/500,hero?(v+25)/125:(v+25)/275);if(!hero){const d=v-shoreAt(x),n=noise(x,v),green=smooth(20,55,d)*(.50+.46*n);const dirt=new THREE.Color(.88,.80,.68),herb=new THREE.Color(.43,.60,.31);dirt.lerp(herb,green);if(Math.abs(x-creekX(v))<3.8)dirt.multiplyScalar(.72);colors.push(dirt.r,dirt.g,dirt.b);}}}
  for(let j=0;j<nv-1;j++)for(let i=0;i<nx-1;i++){const k=j*nx+i;idx.push(k,k+1,k+nx,k+1,k+nx+1,k+nx);}
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));if(!hero)g.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));g.setIndex(idx);g.computeVertexNormals();
- const mesh=new THREE.Mesh(g,hero?heroMat:outerMat);mesh.name=hero?'Coastal pā – detailed land':'Flat coastal scrub beyond the pā';mesh.receiveShadow=!hero;scene.add(mesh);return mesh;
+ const mesh=new THREE.Mesh(g,hero?heroMat:outerMat);mesh.name=hero?'Coastal pā – detailed land':'Flat coastal scrub beyond the pā';mesh.receiveShadow=true;scene.add(mesh);return mesh;
 }
-terrainMesh(-78,78,-25,100,mobile?.53:.40,true);
+terrainMesh(-78,78,-25,100,mobile?.36:.28,true);
 terrainMesh(-250,-78,-25,250,1.6);terrainMesh(78,250,-25,250,1.6);terrainMesh(-78,78,100,250,1.6);
 // Sea and stream share gentle real-time normal movement, rather than a noisy flat colour.
 function ripples(){const cv=document.createElement('canvas');cv.width=cv.height=256;const c=cv.getContext('2d'),d=c.createImageData(256,256);

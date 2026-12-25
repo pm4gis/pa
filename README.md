@@ -14,3 +14,7 @@ The V5.1 update keeps only the central coastal precinct, uses a non-periodic gro
 Extract all V5.0.0 ZIP parts, followed by the V5.1 upgrade parts into the same directory, then serve with a local static HTTP server and open index.html. Original project contributions are dedicated under CC0. Third-party materials retain their terms. Respect cultural knowledge, community rights and permissions when adapting an exhibit to a specific place. Feedback: pm4gis@gmail.com.
 
 V5.1.1 adds a slow aerial flythrough alongside the walking tour, gentle feature orbits, late-afternoon lighting, selected taller native canopy trees, refined kūmara foliage, a modest smoking hearth, and individually spatialized Department of Conservation native bird calls. Apply the V5.1.1 experience update over the already extracted V5.1 scene.
+
+V5.1.2: [densified settlement and low coastal flight](https://pa.pm4gis.nz/downloads/v5.1.2/). Eleven additional whare, thirty working objects, thirty-eight woodland trees and ninety-six native understorey clumps. The bird-like flythrough passes close to the creek, gardens, courtyard and beach. Apply after V5.1.1.
+
+V5.1.2: [densified settlement and low coastal flight](https://pa.pm4gis.nz/downloads/v5.1.2/). Eleven additional whare, thirty working objects, thirty-eight woodland trees and ninety-six native understorey clumps. The bird-like flythrough passes close to the creek, gardens, courtyard and beach. Apply after V5.1.1.

@@ -9,8 +9,8 @@ export async function groundMicro(loader,mat,mobile){
   .replace('#include <map_fragment>',`#include <map_fragment>
     vec2 p=vPaMicro.xz;float d=distance(cameraPosition,vPaMicro);float coast=1.-smoothstep(16.,32.,-p.y);float grit=(1.-smoothstep(.6,3.2,vPaMicro.y))*(.35+.5*sin(p.x*.58+p.y*.36));
     vec3 sand=layered(microSand,p,3.2),soil=layered(microSoil,p,1.65),shingle=layered(microShingle,p,1.25);
-    vec3 micro=mix(soil,mix(sand,shingle,clamp(grit,0.,.62)),coast);float range=1.-smoothstep(9.,32.,d);
-    float microLight=clamp((micro.r-.5)*.66 + (micro.g-.5)*.25 + (micro.b-.5)*.28,-.22,.22);
+    vec3 micro=mix(soil,mix(sand,shingle,clamp(grit,0.,.62)),coast);float range=1.-smoothstep(12.,43.,d);
+    float microLight=clamp((micro.r-.5)*1.26 + (micro.g-.5)*.62 + (micro.b-.5)*.70,-.44,.44);
     diffuseColor.rgb*=1.+microLight*range;`);
  };mat.customProgramCacheKey=()=> 'pa-ground-scanned-micro-v2';return mat;
 }

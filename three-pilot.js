@@ -1,3 +1,4 @@
+import {groundDressing} from './ground-dressing.js';
 import {makeWalkingTour} from './walking-tour.js';
 import {makeAmbience} from './ambience.js';
 import {weatherMaterial,windMaterial,windClock} from './realism-detail.js';
@@ -31,7 +32,7 @@ async function load(name){return (await loader.loadAsync('Streamed/'+(name==='gr
 const blocks=['architecture','palisade','workspaces','cultivation','courtyard-detail','occupation-detail','shore-small-stones','strandline','courtyard-detritus'];
 for (const name of blocks){try{const obj=await load(name);obj.traverse(m=>{if(m.isMesh){m.receiveShadow=true;if(['architecture','palisade','workspaces'].includes(name))weatherMaterial(m.material);m.castShadow=name!=='ground'&&name!=='context'&&!['shore-small-stones','strandline','courtyard-detritus','cultivation'].includes(name);if(name==='ground'){m.material=new THREE.MeshBasicMaterial({map:m.material.map,side:THREE.DoubleSide,toneMapped:true});m.receiveShadow=false;}}});scene.add(obj);progress()}catch(e){console.error(name,e);}}
 const land=await makeCoastalLandscape(scene,mobile);
-const village=await buildVillageLife(scene,mobile);cams.push(...village.views);
+const dressing=groundDressing(scene,land,mobile); const village=await buildVillageLife(scene,mobile);cams.push(...village.views);
 const dogs=makeKuri(scene,land.H);
 cams.push({position:[-53,land.H(-53,-17)+2.6,-17],target:[-62,land.H(-62,-31)+.15,-31],fov:42});
 let newSeed=21508;const rng=()=>{newSeed=(Math.imul(newSeed,1664525)+1013904223)>>>0;return newSeed/4294967296;};
@@ -78,5 +79,5 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){menu(false);stopTou
 function animate(now){requestAnimationFrame(animate);const t=now/1000;windClock.value=t;village.update(t);land.update(t);dogs.update(t);audio.update(t);if(tour)walk.update(camera,control,(now-t0)/1000);else control.update();if(camera.position.distanceTo(last)>2||camera.quaternion.angleTo(lastQ)>.12)updateInstances();renderer.render(scene,camera);renderer.shadowMap.autoUpdate=false;}
 requestAnimationFrame(animate);
 window.addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
-const gl=renderer.getContext(),ext=gl.getExtension('WEBGL_debug_renderer_info');window.__QA={renderer:ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):'unknown',ready:true,instances:groups.reduce((s,x)=>s+x.item.instances.length,0),modelGroups:groups.length,artifacts:village.artifacts,dogs:dogs.dogs,stats:()=>({...renderer.info.render}),view:setView};
+const gl=renderer.getContext(),ext=gl.getExtension('WEBGL_debug_renderer_info');window.__QA={renderer:ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):'unknown',ready:true,instances:groups.reduce((s,x)=>s+x.item.instances.length,0),modelGroups:groups.length,groundDetails:dressing.count,artifacts:village.artifacts,dogs:dogs.dogs,stats:()=>({...renderer.info.render}),view:setView};
 document.querySelector('#status').textContent=mobile?'Touch to explore · Pinch to zoom':'Drag to explore · Scroll to zoom';

@@ -10,21 +10,21 @@ const TREESETS=[
  ['mahoe_mature',[[-37,42,.91],[-40,64,.79],[43,60,.83],[-15,78,1.03]]],['ti-kouka_mature',[[-56,32,.85],[-58,64,1],[49,50,.83],[-27,70,.89],[-13,18,.62]]],['karamu_mature',[[-32,48,.65],[42,45,.81],[-49,77,.75],[12,74,.9]]],['kowhai_mature',[[32,68,.82],[-24,77,.91]]],['ngaio_young',[[-37,29,.84],[38,27,.71],[-55,20,.95],[-13,73,1],[28,75,.8]]],['ngaio_windswept',[[-29.8,37.2,.94],[-45,20,.92],[44,18,.83],[57,57,.85]]],['wharangi_mature',[[-43,68,.8],[-26,80,.92],[43,74,.9]]],['taupata_mature',[[-53,19,.8],[46,24,.83],[-40,20,.88]]],['kohekohe_mature',[[-20,85,.9],[14,88,1.05],[29,93,.85]]],['kanuka_mature',[[-45,85,.8],[45,88,.78]]],['manuka_mature',[[-57,80,.8],[55,76,.82]]]
 ];
 function trs(x,y,r,s,land,base=null){const m=new THREE.Matrix4(),q=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),r),v=new THREE.Vector3(x,base===null?land.H(x,-y)-.035:base,-y);return m.compose(v,q,new THREE.Vector3(...(Array.isArray(s)?s:[s,s,s])));}
-function groundFitGarden(root,land){root.updateMatrixWorld(true);const out=new THREE.Group(),h0=land.H(-43,-54),cache=new Map(),vec=new THREE.Vector3();
+function groundFitGarden(root,land,isGround=false){root.updateMatrixWorld(true);const out=new THREE.Group(),h0=land.H(-43,-54),cache=new Map(),vec=new THREE.Vector3();
 const h=(x,z)=>land.H(-43+x,-54+z)-h0;
 root.traverse(o=>{if(!o.isMesh)return;const g=o.geometry.clone(),a=g.attributes.position,positions=new Float32Array(a.count*3);
-for(let i=0;i<a.count;i++){vec.fromBufferAttribute(a,i).applyMatrix4(o.matrixWorld);positions.set([vec.x,vec.y+h(vec.x,vec.z),vec.z],i*3)}
+for(let i=0;i<a.count;i++){vec.fromBufferAttribute(a,i).applyMatrix4(o.matrixWorld);const edge=1-THREE.MathUtils.smoothstep(Math.max(Math.abs(vec.x)/7.15,Math.abs(vec.z)/12.1),.80,1.0);positions.set([vec.x,vec.y+h(vec.x,vec.z)-(isGround?.041*(1-edge):0),vec.z],i*3)}
 const normals=g.attributes.normal;if(normals){const nx=new THREE.Matrix3().getNormalMatrix(o.matrixWorld),v=new Float32Array(normals.count*3);for(let i=0;i<normals.count;i++){vec.fromBufferAttribute(normals,i).applyMatrix3(nx).normalize();v.set([vec.x,vec.y,vec.z],i*3)}g.setAttribute('normal',new THREE.BufferAttribute(v,3))}
 g.setAttribute('position',new THREE.BufferAttribute(positions,3));g.computeBoundingBox();g.computeBoundingSphere();out.add(new THREE.Mesh(g,o.material));});return out;}
 function batch(root,matrices,scene,shadow=true){root.updateMatrixWorld(true);let draws=0,triangles=0,meshes=[];root.traverse(o=>{if(!o.isMesh)return;const m=new THREE.InstancedMesh(o.geometry,o.material,matrices.length);for(let k=0;k<matrices.length;k++)m.setMatrixAt(k,matrices[k].clone().multiply(o.matrixWorld));m.instanceMatrix.needsUpdate=true;m.castShadow=shadow;m.receiveShadow=true;m.computeBoundingSphere();scene.add(m);meshes.push(m);draws++;triangles+=(o.geometry.index?.count||o.geometry.attributes.position.count)/3*matrices.length;});return {draws,triangles,meshes}}
 export async function addFilmAssets(scene,land,loader,mobile,camera,progress=()=>{},renderer=null) {
- const manifest=await fetch('./FilmAssets/catalog.json').then(r=>r.json());
+ const manifest=await fetch('./FilmAssets/catalog.json').then(r=>r.json());const forestLayout=await fetch('./forest-layout-v5.json').then(r=>r.json());
  const plans=new Map();function push(key,m){if(!plans.has(key))plans.set(key,[]);plans.get(key).push(m)}
- for(const [key,x,y,r,s] of PLAN)push(key,trs(x,y,r,s,land,key.startsWith('Mara_')?land.H(x,-y)+.065:null));
+ for(const [key,x,y,r,s] of PLAN)push(key,trs(x,y,r,s,land,key.startsWith('Mara_')?land.H(x,-y)+.041:null));
  const sections=[];let seed=96531;const rng=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
  for(const line of FENCES)for(let i=0;i<line.length-1;i++){const [x,y]=line[i],[a,b]=line[i+1],L=Math.hypot(a-x,b-y),n=Math.max(1,Math.round(L/4.23)),r=Math.atan2(b-y,a-x);for(let k=0;k<n;k++){const t=(k+.5)/n;const X=x+(a-x)*t,Y=y+(b-y)*t,sc=[L/n/4.23,1+rng()*.08,.93+rng()*.12];sections.push({X,Y,r,sc,m:trs(X,Y,r,sc,land)});if(!manifest.Palisade_Posts)push('Palisade',sections.at(-1).m);}}
- const results={ready:[],missing:[],draws:0,triangles:0};const treeRecords=[],treeGroups=[],smallGroups=[];function filtered(root){if(renderer)root.traverse(o=>{if(o.isMesh){filterSceneMaterial(o.material,renderer);for(const mat of (Array.isArray(o.material)?o.material:[o.material]))if(mat&&/species leaf surface|leaflets|foliage/i.test(mat.name)&&!mat.userData.paLeafTone){mat.userData.paLeafTone=true;mat.color.multiply(new THREE.Color(.72,.83,.62));mat.envMapIntensity=.27;mat.roughness=.82}}});return root}
- async function loadAsset(key,mats,tree=false){const row=manifest[key];if(!row){results.missing.push(key);return}try{if(typeof row==='object'&&row.far){const names=['far','medium','near'],lods=[null,null,null],g=await loader.loadAsync('./FilmAssets/'+row.far);lods[0]=treeMeshes(filtered(g.scene),mats.length,true);treeGroups.push({key,mats,lods,row,names,pending:new Set(),kind:'architecture'});results.ready.push(key);progress(key);return}const g=await loader.loadAsync('./FilmAssets/'+(typeof row==='string'?row:row.near||row.medium));const q=batch(filtered(key.startsWith('Mara_')?groundFitGarden(g.scene,land):g.scene),mats,scene,!tree||!mobile);results.ready.push(key);results.draws+=q.draws;results.triangles+=q.triangles;if(/Hinaki|Kete|Whariki|Working_Objects|Shell_Midden/.test(key))smallGroups.push({mats,meshes:q.meshes});progress(key);}catch(e){results.missing.push(key);console.error('Film asset',key,e);}}
+ const results={ready:[],missing:[],draws:0,triangles:0};const treeRecords=[],treeGroups=[],smallGroups=[];function filtered(root){if(renderer)root.traverse(o=>{if(o.isMesh){filterSceneMaterial(o.material,renderer);for(const mat of (Array.isArray(o.material)?o.material:[o.material]))if(mat&&/Kūmara leaves|Potato compound leaves/i.test(mat.name)&&!mat.userData.paCropTone){mat.userData.paCropTone=true;mat.color.multiply(new THREE.Color(.94,.79,.88));mat.envMapIntensity=.33;mat.roughness=.87}else if(mat&&/species leaf surface|leaflets|foliage/i.test(mat.name)&&!mat.userData.paLeafTone){mat.userData.paLeafTone=true;const n=mat.name.toLowerCase(),rgb=n.includes('mahoe')?[.74,.52,.61]:n.includes('ngaio')?[.74,.56,.66]:n.includes('karamu')?[.67,.50,.55]:n.includes('wharangi')?[.70,.55,.64]:n.includes('taupata')?[.73,.52,.58]:n.includes('kohekohe')?[.70,.54,.65]:n.includes('kouka')?[.83,.66,.62]:[.75,.57,.64];mat.color.multiply(new THREE.Color(...rgb));mat.envMapIntensity=.19;mat.roughness=.87}}});return root}
+ async function loadAsset(key,mats,tree=false){const row=manifest[key];if(!row){results.missing.push(key);return}try{if(typeof row==='object'&&row.far){const names=['far','medium','near'],lods=[null,null,null],g=await loader.loadAsync('./FilmAssets/'+row.far);lods[0]=treeMeshes(filtered(key.startsWith('Mara_')?groundFitGarden(g.scene,land):g.scene),mats.length,true);treeGroups.push({key,mats,lods,row,names,pending:new Set(),kind:key.startsWith('Mara_')?'garden':'architecture'});results.ready.push(key);progress(key);return}const g=await loader.loadAsync('./FilmAssets/'+(typeof row==='string'?row:row.near||row.medium));const q=batch(filtered(key.startsWith('Mara_')?groundFitGarden(g.scene,land,key==='Mara_Ground_Drains'):g.scene),mats,scene,!tree||!mobile);results.ready.push(key);results.draws+=q.draws;results.triangles+=q.triangles;if(/Hinaki|Kete|Whariki|Working_Objects|Shell_Midden/.test(key))smallGroups.push({mats,meshes:q.meshes});progress(key);}catch(e){results.missing.push(key);console.error('Film asset',key,e);}}
  if(manifest.Palisade_Posts&&manifest.Palisade_Rails){
   try{
    const pg=await loader.loadAsync('./FilmAssets/'+manifest.Palisade_Posts),rg=await loader.loadAsync('./FilmAssets/'+manifest.Palisade_Rails);
@@ -39,26 +39,33 @@ export async function addFilmAssets(scene,land,loader,mobile,camera,progress=()=
    if(manifest.Palisade_Lashings&&!mobile){const lg=await loader.loadAsync('./FilmAssets/'+manifest.Palisade_Lashings);const l=batch(filtered(lg.scene),sections.map(q=>q.m),scene,true);results.draws+=l.draws;results.triangles+=l.triangles;results.ready.push('Palisade_Lashings')}
   }catch(e){console.error('Palisade independent kit',e);results.missing.push('Palisade_Posts')}
  }
+ // Soft, physically situated contact occlusion supplements sunlight shadows
+ // under actual building footprints. Authored footprints, no decorative blobs.
+ const contactCanvas=document.createElement('canvas');contactCanvas.width=contactCanvas.height=128;const ctx=contactCanvas.getContext('2d'),grad=ctx.createRadialGradient(64,64,2,64,64,63);grad.addColorStop(0,'rgba(18,15,11,.68)');grad.addColorStop(.38,'rgba(18,15,11,.40)');grad.addColorStop(.72,'rgba(18,15,11,.16)');grad.addColorStop(1,'rgba(18,15,11,0)');ctx.fillStyle=grad;ctx.fillRect(0,0,128,128);
+ const contactTex=new THREE.CanvasTexture(contactCanvas);contactTex.colorSpace=THREE.SRGBColorSpace;contactTex.minFilter=THREE.LinearMipmapLinearFilter;
+ const contactMat=new THREE.MeshBasicMaterial({map:contactTex,transparent:true,depthWrite:false,opacity:.49,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1});const cp=[];
+ for(const [key,x,y,rot,scale] of PLAN){let sz=null;if(key==='Whare_A')sz=[2.0,2.6];else if(key==='Whare_B')sz=[2.4,3.2];else if(key==='Whare_C')sz=[2.1,2.8];else if(key==='Pataka')sz=[.39,.46];else if(key==='CookingShelter')sz=[1.5,1.5];else if(key==='Pourewa')sz=[1.45,1.45];if(sz)cp.push([x,y,rot,sz[0]*scale,sz[1]*scale]);}
+ for(const [x,y,r,sx,sz] of cp){const g=new THREE.PlaneGeometry(2,2,6,6);g.rotateX(-Math.PI/2);const a=g.attributes.position;for(let i=0;i<a.count;i++){const u=a.getX(i)*sx,v=a.getZ(i)*sz,xx=x+Math.cos(r)*u+Math.sin(r)*v,zz=-y-Math.sin(r)*u+Math.cos(r)*v;a.setXYZ(i,xx,land.H(xx,zz)+.014,zz);}a.needsUpdate=true;const m=new THREE.Mesh(g,contactMat);m.name='Subtle building contact shadow';m.renderOrder=1;scene.add(m);}
  const seq=[...plans.entries()];for(let i=0;i<seq.length;i+=2)await Promise.all(seq.slice(i,i+2).map(([key,ms])=>loadAsset(key,ms)));
  // Each real species has a high, medium and ultra-light every-leaf LOD. Assign
  // visible individuals to instanced meshes, never draw all near copies.
  function treeMeshes(root,count,shadow=!mobile){root.updateMatrixWorld(true);const parts=[];root.traverse(o=>{if(!o.isMesh)return;const m=new THREE.InstancedMesh(o.geometry,o.material,count);m.count=0;m.frustumCulled=false;m.receiveShadow=true;m.castShadow=shadow;scene.add(m);parts.push({mesh:m,local:o.matrixWorld.clone()});});return parts}
- for(const [key,locations] of TREESETS){
+ for(const [key,locations] of TREESETS){if(['kowhai_mature','kanuka_mature','manuka_mature'].includes(key))continue;
   const row=manifest[key];if(!row){if(!['wharangi_mature','taupata_mature','kohekohe_mature','kanuka_mature','manuka_mature'].includes(key))results.missing.push(key);continue}
   try{
-   const locs=[...locations];for(let j=0;j<4;j++){const x=-90+rng()*180,y=88+rng()*58;if(Math.abs(x-land.creekX(y))>8)locs.push([x,y,.55+rng()*.52]);}const mats=locs.map(([x,y,s])=>trs(x,y,rng()*6.283,s,land));
-   const names=['far','medium','near'];const lods=[null,null,null];
-   const first=row.far?0:row.medium?1:2;const g=await loader.loadAsync('./FilmAssets/'+row[names[first]]);lods[first]=treeMeshes(filtered(g.scene),mats.length);
-   treeGroups.push({key,mats,lods,row,names,pending:new Set()});treeRecords.push({key,count:locations.length,lods:names.filter((name,i)=>lods[i])});results.ready.push(key);progress(key);
+   const angles=[.6,3.1,5.2,1.4,4.6,2.3];const locs=[...locations.map(([x,y,s],i)=>[x,y,s,angles[i%angles.length]]),...forestLayout.filter(q=>q[0]===key).map(q=>q.slice(1))];const mats=locs.map(([x,y,s,a])=>trs(x,y,a,s,land));
+   const names=['far','medium','near','ultra'];const lods=[null,null,null,null];
+   const first=row.far?0:row.medium?1:2;const g=await loader.loadAsync('./FilmAssets/'+row[names[first]]);lods[first]=treeMeshes(filtered(g.scene),mats.length);if(row.ultra){const u=await loader.loadAsync('./FilmAssets/'+row.ultra);lods[3]=treeMeshes(filtered(u.scene),mats.length,!mobile)}
+   treeGroups.push({key,mats,lods,row,names,pending:new Set()});treeRecords.push({key,count:locs.length,lods:names.filter((name,i)=>lods[i])});results.ready.push(key);progress(key);
   }catch(e){results.missing.push(key);console.error('Film tree',key,e)}
  }
  const frustum=new THREE.Frustum(),fm=new THREE.Matrix4(),sphere=new THREE.Sphere(),pos=new THREE.Vector3();let last=new THREE.Vector3(Infinity,0,0),lastQ=new THREE.Quaternion();
- function ensure(group,i,cam){if(group.lods[i]||group.pending.has(i)||!group.row[group.names[i]])return;group.pending.add(i);loader.loadAsync('./FilmAssets/'+group.row[group.names[i]]).then(g=>{group.lods[i]=treeMeshes(filtered(g.scene),group.mats.length,group.kind==='architecture'||!mobile);if(renderer)renderer.shadowMap.needsUpdate=true;last.set(Infinity,0,0);update(cam)}).catch(e=>console.error('Tree LOD',group.key,e)).finally(()=>group.pending.delete(i))}
+ function ensure(group,i,cam){if(group.lods[i]||group.pending.has(i)||!group.row[group.names[i]])return;group.pending.add(i);loader.loadAsync('./FilmAssets/'+group.row[group.names[i]]).then(g=>{group.lods[i]=treeMeshes(filtered(group.kind==='garden'?groundFitGarden(g.scene,land):g.scene),group.mats.length,group.kind==='architecture'||group.kind==='garden'||!mobile);if(renderer)renderer.shadowMap.needsUpdate=true;last.set(Infinity,0,0);update(cam)}).catch(e=>console.error('Tree LOD',group.key,e)).finally(()=>group.pending.delete(i))}
  function update(cam){if(cam.position.distanceTo(last)<1.2&&cam.quaternion.angleTo(lastQ)<.07)return;cam.updateMatrixWorld(true);frustum.setFromProjectionMatrix(fm.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse));
   const visible=[];for(const group of treeGroups)for(const m of group.mats){pos.setFromMatrixPosition(m);const d=pos.distanceTo(cam.position);sphere.center.copy(pos);sphere.center.y+=3.2;sphere.radius=7.8;if(d<220&&frustum.intersectsSphere(sphere))visible.push({group,m,d})}
-  visible.sort((a,b)=>a.d-b.d);let mediums=0,nears=0,archNear=0,farTrees=0;const counts=new Map(treeGroups.map(g=>[g,[0,0,0]]));
-  for(const {group,m,d} of visible){let ix=0;if(group.kind!=='architecture'&&d>32&&farTrees++>(mobile?14:32))continue;if(group.kind==='architecture'){if(d<(mobile?10:15)&&archNear<(mobile?2:4)){ensure(group,2,cam);archNear++;if(group.lods[2])ix=2;else if(group.lods[1])ix=1}else if(d<(mobile?20:37)){ensure(group,1,cam);if(group.lods[1])ix=1}}else if(!mobile&&d<13&&nears<1){ensure(group,2,cam);nears++;if(group.lods[2])ix=2;else if(group.lods[1])ix=1}else if(d<(mobile?15:38)&&mediums<(mobile?1:3)){ensure(group,1,cam);mediums++;if(group.lods[1])ix=1}if(!group.lods[ix])ix=group.lods.findIndex(x=>x);if(ix<0)continue;const slot=counts.get(group)[ix]++;for(const {mesh,local} of group.lods[ix])mesh.setMatrixAt(slot,m.clone().multiply(local))}
-  for(const g of treeGroups)for(let i=0;i<3;i++)if(g.lods[i])for(const {mesh} of g.lods[i]){mesh.count=counts.get(g)[i];mesh.instanceMatrix.needsUpdate=true}
+  visible.sort((a,b)=>a.d-b.d);let mediums=0,nears=0,archNear=0,farTrees=0;const counts=new Map(treeGroups.map(g=>[g,[0,0,0,0]]));
+  for(const {group,m,d} of visible){let ix=(!group.kind&&d>(mobile?39:54)&&group.lods[3])?3:0;if(group.kind!=='architecture'&&group.kind!=='garden'&&d>32&&farTrees++>(mobile?110:150))continue;if(group.kind==='garden'){if(d<(mobile?19:29)){ensure(group,2,cam);if(group.lods[2])ix=2}}else if(group.kind==='architecture'){if(d<(mobile?10:15)&&archNear<(mobile?2:4)){ensure(group,2,cam);archNear++;if(group.lods[2])ix=2;else if(group.lods[1])ix=1}else if(d<(mobile?20:37)){ensure(group,1,cam);if(group.lods[1])ix=1}}else if(!mobile&&d<13&&nears<1){ensure(group,2,cam);nears++;if(group.lods[2])ix=2;else if(group.lods[1])ix=1}else if(d<(mobile?15:38)&&mediums<(mobile?1:3)){ensure(group,1,cam);mediums++;if(group.lods[1])ix=1}if(!group.lods[ix])ix=group.lods.findIndex(x=>x);if(ix<0)continue;const slot=counts.get(group)[ix]++;for(const {mesh,local} of group.lods[ix])mesh.setMatrixAt(slot,m.clone().multiply(local))}
+  for(const g of treeGroups)for(let i=0;i<g.lods.length;i++)if(g.lods[i])for(const {mesh} of g.lods[i]){mesh.count=counts.get(g)[i];mesh.instanceMatrix.needsUpdate=true}
   for(const g of smallGroups){const show=g.mats.some(m=>pos.setFromMatrixPosition(m).distanceTo(cam.position)<(mobile?28:40));for(const mesh of g.meshes)mesh.visible=show;}last.copy(cam.position);lastQ.copy(cam.quaternion);
  }
  // A single small cooking flame; visual scale and position remain modest.
@@ -73,6 +80,14 @@ export async function addFilmAssets(scene,land,loader,mobile,camera,progress=()=
  {position:[-39,land.H(-39,-13)+1.75,-13],target:[-28,land.H(-28,-10)+.6,-10],fov:45},
  {position:[-54,land.H(-54,-24)+2,-24],target:[-62,land.H(-62,-31)+.1,-31],fov:44}],update,updateFire};
 }
+
+
+
+
+
+
+
+
 
 
 

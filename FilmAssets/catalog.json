@@ -47,30 +47,40 @@
   "Storage_Cover": "Storage_Cover.gltf",
   "Waka_Tiwai": "Waka_Tiwai.gltf",
   "Whariki_Practical": "Whariki_Practical.gltf",
-  "Mara_Brush_Screen": "Mara_Brush_Screen.gltf",
-  "Mara_Ground_Drains": "Mara_Ground_Drains.gltf",
-  "Mara_Kumara": "Mara_Kumara.gltf",
-  "Mara_Native_Margins": "Mara_Native_Margins.gltf",
-  "Mara_Potato_Optional": "Mara_Potato_Optional.gltf",
+  "Mara_Brush_Screen": "mara-v3b/Mara_Brush_Screen_V3b.glb",
+  "Mara_Ground_Drains": "mara-v3b/Mara_Ground_Drains_V3b.glb",
+  "Mara_Kumara": {
+    "far": "mara-v3b/Mara_Kumara_Far_V3b.glb",
+    "near": "mara-v3b/Mara_Kumara_V3b.glb"
+  },
+  "Mara_Native_Margins": "mara-v3b/Mara_Native_Margins_V3b.glb",
+  "Mara_Potato_Optional": {
+    "far": "mara-v3b/Mara_Potato_Far_V3b.glb",
+    "near": "mara-v3b/Mara_Potato_Optional_V3b.glb"
+  },
   "karamu_mature": {
     "near": "karamu_mature-near.gltf",
     "medium": "karamu_mature-medium.gltf",
-    "far": "karamu_mature-far.gltf"
+    "far": "karamu_mature-far.gltf",
+    "ultra": "ultra/karamu_mature.glb"
   },
   "mahoe_mature": {
     "near": "mahoe_mature-near.gltf",
     "medium": "mahoe_mature-medium.gltf",
-    "far": "mahoe_mature-far.gltf"
+    "far": "mahoe_mature-far.gltf",
+    "ultra": "ultra/mahoe_mature.glb"
   },
   "ngaio_windswept": {
     "near": "ngaio_windswept-near.gltf",
     "medium": "ngaio_windswept-medium.gltf",
-    "far": "ngaio_windswept-far.gltf"
+    "far": "ngaio_windswept-far.gltf",
+    "ultra": "ultra/ngaio_windswept.glb"
   },
   "ngaio_young": {
     "near": "ngaio_young-near.gltf",
     "medium": "ngaio_young-medium.gltf",
-    "far": "ngaio_young-far.gltf"
+    "far": "ngaio_young-far.gltf",
+    "ultra": "ultra/ngaio_young.glb"
   },
   "kowhai_crown-v2": {
     "medium": "kowhai_crown-v2-medium.gltf",
@@ -82,22 +92,26 @@
   },
   "ti-kouka_mature": {
     "medium": "ti-kouka_mature-medium.gltf",
-    "far": "ti-kouka_mature-far.gltf"
+    "far": "ti-kouka_mature-far.gltf",
+    "ultra": "ultra/ti-kouka_trunk-v2.glb"
   },
   "kanuka_dense-v2": {
     "far": "kanuka_dense-v2-far.gltf"
   },
   "kohekohe_mature": {
-    "far": "kohekohe_mature-far.gltf"
+    "far": "kohekohe_mature-far.gltf",
+    "ultra": "ultra/kohekohe_mature.glb"
   },
   "manuka_dense-v2": {
     "far": "manuka_dense-v2-far.gltf"
   },
   "taupata_mature": {
-    "far": "taupata_mature-far.gltf"
+    "far": "taupata_mature-far.gltf",
+    "ultra": "ultra/taupata_mature.glb"
   },
   "wharangi_mature": {
-    "far": "wharangi_mature-far.gltf"
+    "far": "wharangi_mature-far.gltf",
+    "ultra": "ultra/wharangi_mature.glb"
   },
   "kanuka_mature": {
     "far": "kanuka_mature-far.gltf"

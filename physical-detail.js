@@ -12,7 +12,7 @@ export async function physicalGround(loader,mat,mobile){
   uniform sampler2D paScan0,paScan1,paScan2,paScan3,paScan4,paScan5,paContact,paColour0,paColour1,paColour2;
   vec4 paLayer(sampler2D tex,vec2 p,float scale){
    vec2 q=mat2(.81,-.586,.586,.81)*p;
-   float f=smoothstep(.15,.86,.5+.25*sin(p.x*.42+p.y*.31)+.21*sin(p.x*.16-p.y*.24));
+   float f=.48;
    vec4 a=texture2D(tex,p/scale,.55),b=texture2D(tex,q/scale+vec2(.313,.189),.55);
    return mix(a,b,f);
   }`)
@@ -35,11 +35,11 @@ export async function physicalGround(loader,mat,mobile){
     float mud=max(moist,wet*seaBlend)*.72;if(mud>.04)paMicro=mix(paMicro,paLayer(paScan4,p,1.18),mud);
    }
    float coarse=.5+.21*sin(p.x*.053+v*.073)+.18*sin(p.x*.18-v*.11+1.7)+.11*sin(p.x*.37+v*.41);
-   float inside=1.-smoothstep(.8,1.08,length(vec2(p.x/34.,(v-44.)/22.)));float grassy=smoothstep(14.,32.,v)*smoothstep(.25,.76,coarse)*(1.-inside*.86);float plantPatch=smoothstep(.47,.77,coarse)*inside*.50;
+   float inside=1.-smoothstep(.8,1.08,length(vec2(p.x/34.,(v-44.)/22.)));float grassy=smoothstep(15.,32.,v)*(1.-inside*.93);float plantPatch=0.;
    vec3 actual=mix(paLayer(paColour1,p,2.15).rgb,paLayer(paColour2,p,2.3).rgb,seaBlend);actual=mix(actual,paLayer(paColour0,p,3.7).rgb*vec3(.76,1.10,.72),clamp(grassy+plantPatch,0.,1.));
-   diffuseColor.rgb=mix(diffuseColor.rgb,actual,clamp(.35*paFade+.45*grassy+.48*plantPatch,0.,.69));diffuseColor.rgb*=1.+clamp((paMicro.r-.5)*.85,-.23,.23)*paFade;
+   diffuseColor.rgb=mix(diffuseColor.rgb,actual,clamp(.82*paFade,0.,.82));diffuseColor.rgb*=1.+clamp((paMicro.r-.5)*.85,-.23,.23)*paFade;
    diffuseColor.rgb*=mix(1.,.62,max(moist*.80,wet*seaBlend));
- float contact=texture2D(paContact,vec2((p.x+78.)/156.,(v+25.)/125.)).r;diffuseColor.rgb*=mix(.90,1.,contact);`)
+ float contact=texture2D(paContact,vec2((p.x+78.)/156.,(v+25.)/125.)).r;diffuseColor.rgb*=1.0;`)
    .replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
    roughnessFactor=mix(roughnessFactor,clamp(paMicro.a,.43,1.),paFade*.86);
    roughnessFactor=mix(roughnessFactor,.38,max(moist*.75,wet*seaBlend)*.82);`)
@@ -91,6 +91,9 @@ export async function architectureLookdev(loader){
   mat.customProgramCacheKey=()=>isWood?'pa-weather-wood-v4':'pa-weather-reed-v4';
  };
 }
+
+
+
 
 
 

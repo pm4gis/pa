@@ -4,14 +4,14 @@
  No added recordings, music, human speech or invented animal recordings. */
 export function makeAmbience(camera,land,button){
  let context=null,master=null,active=false,starting=false,loaded=false,disposed=false,last=0,sources=[],intent=true,gestureAttached=false;
- const KEY='pa-v4-ambience',clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+ const KEY='pa-v5.1-ambience',clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
  try{if(localStorage.getItem(KEY)==='off')intent=false;}catch{}
  const test={results:[],durations:[],mix:{},intent,active:false,state:'idle',starts:0};window.__PA_AUDIO_TEST=test;
  function renderState(){
-  if(!button)return;button.disabled=false;button.setAttribute('aria-pressed',active?'true':'false');button.dataset.soundState=active?'playing':starting?'loading':intent?'ready':'muted';
+  if(!button)return;button.disabled=false;button.setAttribute('aria-pressed',intent?'true':'false');button.dataset.soundState=active?'playing':starting?'loading':intent?'ready':'muted';
   if(active){button.innerHTML='<span>Oro • whakakā</span><small>Sound on</small>';button.title='Mute environmental sound';button.setAttribute('aria-label','Mute environmental sound');}
   else if(starting){button.innerHTML='<span>Oro</span><small>Loading sound…</small>';button.title='Mute environmental sound';button.setAttribute('aria-label','Mute environmental sound');}
-  else if(intent){button.innerHTML='<span>Oro</span><small>Tap for sound</small>';button.title='Enable environmental sound';button.setAttribute('aria-label','Enable environmental sound');}
+  else if(intent){button.innerHTML='<span>Oro</span><small>Sound on</small>';button.title='Sound enabled; begins on interaction';button.setAttribute('aria-label','Environmental sound enabled');}
   else{button.innerHTML='<span>Oro • whakaweto</span><small>Sound off</small>';button.title='Enable environmental sound';button.setAttribute('aria-label','Enable environmental sound');}
   Object.assign(test,{intent,active,state:context?.state||'idle'});
  }
@@ -69,7 +69,7 @@ export function makeAmbience(camera,land,button){
   if(!loaded){starting=true;renderState();const results=await Promise.allSettled([fetchTrack('audio/shore.ogg','shore'),fetchTrack('audio/forest-birds.ogg','birds'),fetchTrack('audio/fire.ogg','fire'),Promise.resolve().then(()=>source('creek',creekBuffer()))]);
    test.results=results.map(x=>x.status);test.durations=results.map(x=>x.status==='fulfilled'?x.value:0);loaded=sources.length>0;starting=false;if(!loaded){intent=false;renderState();return;}}
   if(!intent||disposed||context.state!=='running'){renderState();if(intent)attachGesture();return;}
-  active=true;test.starts++;master.gain.setTargetAtTime(.55,context.currentTime,.42);last=-Infinity;update(performance.now()/1000);renderState();
+  active=true;test.starts++;master.gain.setTargetAtTime(.72,context.currentTime,.42);last=-Infinity;update(performance.now()/1000);renderState();
  }
  function toggle(){
   if(disposed)return;
@@ -87,14 +87,14 @@ export function makeAmbience(camera,land,button){
   if(!active||!context||t-last<.12)return;last=t;const p=camera.position;
   const shore=nearest(p,x=>[x,-land.shoreAt(x)],clamp(p.x-55,-250,250),clamp(p.x+55,-250,250),4.5);
   const stream=nearest(p,v=>[land.creekX(v),-v],clamp(-p.z-55,-9,248),clamp(-p.z+55,-9,248),5);
-  const sd=shore.d,cd=Math.max(0,stream.d-land.creekWidth(stream.t)),alt=Math.max(0,p.y-Math.max(0,land.H(p.x,p.z))),fy=land.H(-6,-46),fd=Math.hypot(p.x+6,p.z+46,p.y-fy);
+  const sd=shore.d,cd=Math.max(0,stream.d-land.creekWidth(stream.t)),alt=Math.max(0,p.y-Math.max(0,land.H(p.x,p.z))),fy=land.H(-3.1,-47.8),fd=Math.hypot(p.x+3.1,p.z+47.8,p.y-fy);
   let bird={d:Infinity,x:0,z:0};for(const [x,z] of trees){const d=Math.hypot(p.x-x,p.z-z);if(d<bird.d)bird={x,z,d};}
   camera.updateMatrixWorld?.();const e=camera.matrixWorld?.elements||[1,0,0];const rx=e[0],rz=e[2];const direction=(x,z,wide=1)=>{const dx=x-p.x,dz=z-p.z,d=Math.hypot(dx,dz);return d>.6?clamp((dx*rx+dz*rz)/d*wide,-.85,.85):0;};
   const a=Math.exp(-alt/24),mix={
-   shore:{gain:(.26*Math.exp(-sd/27)+.013)*a,pan:direction(shore.x,shore.z,.60),hz:clamp(14000/(1+sd*.035),2200,16000)},
-   creek:{gain:.25*Math.exp(-cd/7.0)*Math.exp(-alt/9),pan:direction(stream.x,stream.z,.80),hz:clamp(9200/(1+cd*.12),1300,11000)},
-   birds:{gain:(.020+.105*Math.exp(-bird.d/17)+.035*clamp((-p.z-48)/55,0,1))*a,pan:direction(bird.x,bird.z,.57),hz:clamp(13000/(1+bird.d*.028),3200,15000)},
-   fire:{gain:.115*Math.exp(-fd/4.1),pan:direction(-6,-46,.85),hz:clamp(12000/(1+fd*.17),1200,12000)}
+   shore:{gain:(.34*Math.exp(-sd/27)+.013)*a,pan:direction(shore.x,shore.z,.60),hz:clamp(14000/(1+sd*.035),2200,16000)},
+   creek:{gain:.32*Math.exp(-cd/7.0)*Math.exp(-alt/9),pan:direction(stream.x,stream.z,.80),hz:clamp(9200/(1+cd*.12),1300,11000)},
+   birds:{gain:(.025+.145*Math.exp(-bird.d/17)+.035*clamp((-p.z-48)/55,0,1))*a,pan:direction(bird.x,bird.z,.57),hz:clamp(13000/(1+bird.d*.028),3200,15000)},
+   fire:{gain:.14*Math.exp(-fd/4.1),pan:direction(-3.1,-47.8,.85),hz:clamp(12000/(1+fd*.17),1200,12000)}
   };
   for(const s of sources){const v=mix[s.id],time=context.currentTime;s.gain.gain.setTargetAtTime(v.gain*s.norm,time,.30);s.lowpass.frequency.setTargetAtTime(v.hz,time,.40);if(s.pan)s.pan.pan.setTargetAtTime(v.pan,time,.25);}
   test.mix=Object.fromEntries(Object.entries(mix).map(([id,v])=>[id,{gain:+v.gain.toFixed(4),pan:+v.pan.toFixed(4),hz:Math.round(v.hz)}]));test.distances={shore:+sd.toFixed(2),creek:+cd.toFixed(2),fire:+fd.toFixed(2),woodland:+bird.d.toFixed(2)};
@@ -102,5 +102,6 @@ export function makeAmbience(camera,land,button){
  function dispose(){disposed=true;detachGesture();button?.removeEventListener('click',toggle);for(const s of sources)try{s.player.stop();}catch{};context?.close();active=false;renderState();}
  button?.addEventListener('click',toggle);renderState();
  if(intent){attachGesture();if(graph()&&context.state==='running')void start();else if(navigator.userActivation?.hasBeenActive)void start(false);}
- return {update,toggle,dispose};
+ return {update,toggle,dispose,enable:()=>{if(intent&&!disposed)void start(true)}};
 }
+

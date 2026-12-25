@@ -1,15 +1,13 @@
 # Pā | Coastal settlement
 
-A small, illustrative coastal pā created as an educational proof of concept. It may resemble historical pā and is a generic sample rather than a specific settlement. The landscape, buildings, artefacts and planting are generalised. No people are represented.
+A deliberately composed, small coastal pā created as an educational proof of concept. It may share similarities with historical pā and is a generic sample rather than a specific settlement. The landscape and everyday features are generalised. No people or dogs are represented.
 
 - [Live exhibit](https://pa.pm4gis.nz/)
-- [About, sources and cultural guidance](https://pa.pm4gis.nz/about.html)
+- [About, sources and cultural care](https://pa.pm4gis.nz/about.html)
 - [Reusable recreation prompt](prompt.txt)
-- [Version 5 full runnable browser package](https://pa.pm4gis.nz/downloads/v5.0.0/)
-- [Earlier V4 packages](https://pa.pm4gis.nz/downloads/v4.0.0/manifest.json)
+- [Complete V5.0.0 browser package](https://pa.pm4gis.nz/downloads/v5.0.0/)
+- [V5.1 curated upgrade files](https://pa.pm4gis.nz/downloads/v5.1.0/)
 
-The v5 rebuild has bespoke Blender models for three dwelling variants, plain pātaka and pourewa, varied palisade posts, practical woven items, waka, hīnaki, and food preparation and storage. Irregular māra clusters and species-specific native vegetation are built into layered physical textures and low coastal terrain. Near, medium and far models preserve the relevant silhouettes while reducing shimmering fine detail from a distance.
+The V5.1 update keeps only the central coastal precinct, uses a non-periodic ground colour study with true-scale scanned close-up materials, 121 individually positioned native woodland trees and curated lower plant models, scanned stones and gravel in a flowing creek, a revised dense māra, and detail-filtered structures, filmic lighting and contact shadows. Environmental sound is enabled and begins on the first interaction if browser autoplay rules require it.
 
-Download every V5 ZIP part and extract into one empty folder. Serve locally with a static HTTP server (for example, Python's HTTP server) and open index.html in a modern WebGL 2 browser. The guided tour is optional and environmental sound begins with the first interaction if a browser requires it.
-
-No copyright is asserted over original project contributions, dedicated under CC0. Third-party assets retain their terms. Respect cultural knowledge, community authority and permissions when adapting a model to a specific whakapapa, iwi, hapū or place. Feedback: pm4gis@gmail.com.
+Extract all V5.0.0 ZIP parts, followed by the V5.1 upgrade parts into the same directory, then serve with a local static HTTP server and open index.html. Original project contributions are dedicated under CC0. Third-party materials retain their terms. Respect cultural knowledge, community rights and permissions when adapting an exhibit to a specific place. Feedback: pm4gis@gmail.com.

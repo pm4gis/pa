@@ -44,8 +44,9 @@
   <div class="view-grid">
    <button type="button" data-view="2"><span lang="mi">Tirohanga whānui</span><small>Overview</small></button>
    <button type="button" data-view="1"><span lang="mi">Roto i te pā</span><small>Inside the pā</small></button>
+   
    <button type="button" data-view="4"><span lang="mi">Māra kai</span><small>Food garden</small></button>
-   <button type="button" data-view="3"><span lang="mi">Ahi tunu kai</span><small>Cooking fire</small></button>
+<button type="button" data-view="3"><span lang="mi">Ahi tunu kai</span><small>Cooking fire</small></button>
   </div>
  </section>
  <section class="menu-section" aria-labelledby="menu-environment">
@@ -60,7 +61,7 @@
   <h2 id="menu-experience"><span lang="mi">Haerenga me te oro</span> / Tour &amp; sound</h2>
   <div class="menu-actions">
    <button id="tour" type="button" aria-pressed="false"><span lang="mi">Haerenga</span><small>Guided tour</small></button>
-   <button id="sound" type="button" aria-pressed="false"><span lang="mi">Oro</span><small>Tap for sound</small></button>
+   <button id="sound" type="button" aria-pressed="true"><span lang="mi">Oro</span><small>Sound on</small></button>
   </div>
  </section>
  <section class="menu-section menu-about" aria-labelledby="menu-about">
@@ -69,3 +70,5 @@
  </section>
 </nav>
 <style>#tour-welcome{color:#eff7f5;border:1px solid #9bb7ba66;background:#142c35f5;border-radius:16px;padding:24px;width:min(380px,calc(100vw - 64px));box-shadow:0 16px 80px #0008;text-align:left;box-sizing:border-box}#tour-welcome::backdrop{background:#0c1a2169;backdrop-filter:blur(2px)}#tour-welcome h1{font-size:25px;margin:0 0 8px}#tour-welcome h1 small{display:block;font-size:14px;font-weight:500;color:#b5d0d0;margin-top:6px}#tour-welcome p{line-height:1.45;color:#d2e1e0;font-size:14px}#tour-welcome .welcome-actions{display:grid;gap:8px;margin-top:18px}#tour-welcome button{min-height:45px;border:1px solid #bdd1cd55;border-radius:9px;font-weight:600;background:#31545a;color:white;text-align:left;padding:12px}#tour-welcome button.secondary{background:#203940}#tour-welcome button small{display:block;font-size:12px;font-weight:400;color:#d2e3e2}</style><dialog id="tour-welcome" aria-labelledby="welcome-title"><h1 id="welcome-title">Nau mai, haere mai<small>Welcome to Pā</small></h1><p>Explore the coastal settlement on a gentle guided walk, or choose your own viewpoint.</p><div class="welcome-actions"><button id="welcome-tour" type="button">Haerenga ārahi<small>Start the guided tour</small></button><button id="welcome-explore" type="button" class="secondary">Tirotiro<small>Explore freely</small></button></div></dialog><div id="loading">Loading the coastal landscape<small id="progress">Preparing 3D assets.</small></div><script type="module" src="three-pilot.js"></script></body></html>
+
+

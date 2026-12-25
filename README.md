@@ -1,6 +1,6 @@
-# Pa | Coastal settlement
+# Pā | Coastal settlement
 
-A small illustrative coastal pa, created as a proof of concept for interactive educational 3D reconstruction. It may resemble historical pa but is not based on any specific pa. Highly generalised. No people are represented.
+A small illustrative coastal pā, created as a proof of concept for interactive educational 3D reconstruction. It may resemble historical pā but is not based on any specific pā. Highly generalised. No people are represented.
 
 Live viewer: https://pa.pm4gis.nz/
 Recreation prompt: [prompt.txt](prompt.txt)

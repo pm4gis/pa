@@ -1,0 +1,3 @@
+Original project code, original models, original documentation and other original contributions are dedicated to the public domain under CC0 1.0 Universal, to the extent that the contributor holds the relevant rights. See https://creativecommons.org/publicdomain/zero/1.0/legalcode
+
+Third-party assets, libraries, source imagery and recordings retain their individual license terms; see licenses/Materials.txt and the accompanying notices.

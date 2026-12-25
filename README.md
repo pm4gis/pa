@@ -18,3 +18,5 @@ V5.1.1 adds a slow aerial flythrough alongside the walking tour, gentle feature 
 V5.1.2: [densified settlement and low coastal flight](https://pa.pm4gis.nz/downloads/v5.1.2/). Eleven additional whare, thirty working objects, thirty-eight woodland trees and ninety-six native understorey clumps. The bird-like flythrough passes close to the creek, gardens, courtyard and beach. Apply after V5.1.1.
 
 V5.1.2: [densified settlement and low coastal flight](https://pa.pm4gis.nz/downloads/v5.1.2/). Eleven additional whare, thirty working objects, thirty-eight woodland trees and ninety-six native understorey clumps. The bird-like flythrough passes close to the creek, gardens, courtyard and beach. Apply after V5.1.1.
+
+V5.1.3: [quick bird-like flythrough](https://pa.pm4gis.nz/downloads/v5.1.3/), looking forwards along its path with gentle detail glances and banking, at 5.5 m/s. Walking tour remains. Apply after V5.1.2.

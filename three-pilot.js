@@ -1,13 +1,13 @@
-import {makeFlythrough,makeFeatureOrbit} from './authored-tour-v5.js?v=5.1.2';
-import {addCuratedGroundcover} from './curated-groundcover-v5.js?v=5.1.2';
+import {makeFlythrough,makeFeatureOrbit} from './authored-tour-v5.js?v=5.1.3';
+import {addCuratedGroundcover} from './curated-groundcover-v5.js?v=5.1.3';
 import {addCreekDetailV5} from './creek-detail-v5.js';
-import {addFilmAssets} from './film-assets-v5.js?v=5.1.2';
+import {addFilmAssets} from './film-assets-v5.js?v=5.1.3';
 
 
 import {filterSceneMaterial} from './water-v4.js';
 
 
-import {makeWalkingTour} from './walking-tour-v4.js?v=5.1.2';
+import {makeWalkingTour} from './walking-tour-v4.js?v=5.1.3';
 import {makeAmbience} from './ambience-v4.js';
 import {weatherMaterial,windMaterial,windClock} from './realism-detail.js';
 import {makeCoastalLandscape} from './coastal-landscape.js';
@@ -123,7 +123,7 @@ function adaptResolution(now){sampleFrames++;if(now-sampleStart<2500)return;cons
 function animate(now){requestAnimationFrame(animate);const t=now/1000,dt=(now-prevFrame)/1000;prevFrame=now;windClock.value=t;village.update(t);land.update(t);creekDetail.update(t);audio.update(t);if(tour)walk.update(camera,control,(now-t0)/1000);else if(flytour)fly.update(camera,control,(now-t0)/1000);else if(orbit)orbit.update((now-orbitT0)/1000);else{moveCamera(dt);control.update();}if(camera.position.distanceTo(last)>2||camera.quaternion.angleTo(lastQ)>.12)updateInstances();renderer.render(scene,camera);renderer.shadowMap.autoUpdate=false;adaptResolution(now);}
 requestAnimationFrame(animate);
 window.addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
-const gl=renderer.getContext(),ext=gl.getExtension('WEBGL_debug_renderer_info');window.__QA={curatedGroundcover,creekDetail:creekDetail.stats,filmAssets:film.results,renderer:ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):'unknown',ready:true,instances:groups.reduce((s,x)=>s+x.item.instances.length,0),modelGroups:groups.length,tourClearance:walk.qa,flythrough:fly.qa,flyPreview:(u)=>{stopTour();const v=fly.pose(u);camera.position.copy(v.position);control.target.copy(v.target);camera.fov=mobile?55:48;camera.updateProjectionMatrix();control.update();last.set(Infinity,Infinity,Infinity);},motion:()=>tour?'walking':flytour?'flythrough':orbit?'orbit':'free',landscapeV4,nativeTreesV4,groundFloraV4,maraV4,craftV4,everydayV4,heroTrees,nativeClumps:botanicals.clumps,nativeBlades:botanicals.blades,roofDetails:roofDetail,groundDetails:dressing.count,structuresAdded:village.structuresAdded,artifacts:village.artifacts,dogs:0,stats:()=>({...renderer.info.render,pixelRatio}),view:setView,cameraPosition:()=>camera.position.toArray()};
+const gl=renderer.getContext(),ext=gl.getExtension('WEBGL_debug_renderer_info');window.__QA={curatedGroundcover,creekDetail:creekDetail.stats,filmAssets:film.results,renderer:ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):'unknown',ready:true,instances:groups.reduce((s,x)=>s+x.item.instances.length,0),modelGroups:groups.length,tourClearance:walk.qa,flythrough:fly.qa,flyPreview:(u)=>{stopTour();const v=fly.pose(u);camera.position.copy(v.position);control.target.copy(v.target);camera.fov=mobile?55:48;camera.updateProjectionMatrix();control.update();camera.rotateZ(v.bank||0);last.set(Infinity,Infinity,Infinity);},motion:()=>tour?'walking':flytour?'flythrough':orbit?'orbit':'free',landscapeV4,nativeTreesV4,groundFloraV4,maraV4,craftV4,everydayV4,heroTrees,nativeClumps:botanicals.clumps,nativeBlades:botanicals.blades,roofDetails:roofDetail,groundDetails:dressing.count,structuresAdded:village.structuresAdded,artifacts:village.artifacts,dogs:0,stats:()=>({...renderer.info.render,pixelRatio}),view:setView,cameraPosition:()=>camera.position.toArray()};
 
 
 

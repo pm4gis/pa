@@ -1,0 +1,58 @@
+[
+  {
+    "name": "tui",
+    "source": "https://www.doc.govt.nz/globalassets/documents/conservation/native-animals/birds/bird-song/tui-song-42.mp3",
+    "bytes": 2280705,
+    "sha256": "50f4def4d1dd9e36ad28b7b17b7e6769eec7deb55f099afe391778a4b212c7fb",
+    "credit": "Department of Conservation (NZ)",
+    "license": "CC BY 4.0 / Crown copyright, reuse per DOC bird calls page"
+  },
+  {
+    "name": "korimako",
+    "source": "https://www.doc.govt.nz/globalassets/documents/conservation/native-animals/birds/bird-song/bellbird-56.mp3",
+    "bytes": 573764,
+    "sha256": "b2ee851885366ebdc8741140c51c9ba189f60826b0521611c828b4c51f94ab7d",
+    "credit": "Department of Conservation (NZ)",
+    "license": "CC BY 4.0 / Crown copyright, reuse per DOC bird calls page"
+  },
+  {
+    "name": "piwakawaka",
+    "source": "https://www.doc.govt.nz/globalassets/documents/conservation/native-animals/birds/bird-song/fantail-02.mp3",
+    "bytes": 235215,
+    "sha256": "b4a425366bd4f802d3139a98d8670cd6ef291f0920c11b1f650ce644b3314847",
+    "credit": "Department of Conservation (NZ)",
+    "license": "CC BY 4.0 / Crown copyright, reuse per DOC bird calls page"
+  },
+  {
+    "name": "riroriro",
+    "source": "https://www.doc.govt.nz/globalassets/documents/conservation/native-animals/birds/bird-song/grey-warbler-song.mp3",
+    "bytes": 539908,
+    "sha256": "e741f14ff43049dc0b2c0e3989e36b3e42ea7cde4fd7a0e8bbfdabdab090da05",
+    "credit": "Department of Conservation (NZ)",
+    "license": "CC BY 4.0 / Crown copyright, reuse per DOC bird calls page"
+  },
+  {
+    "name": "kaka",
+    "source": "https://www.doc.govt.nz/globalassets/documents/conservation/native-animals/birds/bird-song/north-island-kaka.mp3",
+    "bytes": 1414694,
+    "sha256": "e73a109bd2ce36e984645162e9ca48b2bd43385d60e1438a43d88535b8fa24ed",
+    "credit": "Department of Conservation (NZ)",
+    "license": "CC BY 4.0 / Crown copyright, reuse per DOC bird calls page"
+  },
+  {
+    "name": "kea",
+    "source": "https://www.doc.govt.nz/globalassets/documents/conservation/native-animals/birds/bird-song/kea-song.mp3",
+    "bytes": 999658,
+    "sha256": "a68a4cb3154f3e04e9d4334d34fff5c375795235a7243d1f370c8d24d56a933f",
+    "credit": "Department of Conservation (NZ)",
+    "license": "CC BY 4.0 / Crown copyright, reuse per DOC bird calls page"
+  },
+  {
+    "name": "kereru",
+    "source": "https://www.doc.govt.nz/globalassets/documents/conservation/native-animals/birds/bird-song/nz-pigeon-song.mp3",
+    "bytes": 1912066,
+    "sha256": "beafcc51c05c5087b546e2fc72526c897d1be541fb65cf022dc5f9f6a1d03da8",
+    "credit": "Department of Conservation (NZ)",
+    "license": "CC BY 4.0 / Crown copyright, reuse per DOC bird calls page"
+  }
+]

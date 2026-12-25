@@ -53,7 +53,7 @@ export async function addFilmAssets(scene,land,loader,mobile,camera,progress=()=
  for(const [key,locations] of TREESETS){if(['kowhai_mature','kanuka_mature','manuka_mature'].includes(key))continue;
   const row=manifest[key];if(!row){if(!['wharangi_mature','taupata_mature','kohekohe_mature','kanuka_mature','manuka_mature'].includes(key))results.missing.push(key);continue}
   try{
-   const angles=[.6,3.1,5.2,1.4,4.6,2.3];const locs=[...locations.map(([x,y,s],i)=>[x,y,s,angles[i%angles.length]]),...forestLayout.filter(q=>q[0]===key).map(q=>q.slice(1))];const mats=locs.map(([x,y,s,a])=>trs(x,y,a,s,land));
+   const angles=[.6,3.1,5.2,1.4,4.6,2.3];const locs=[...locations.map(([x,y,s],i)=>[x,y,s,angles[i%angles.length]]),...forestLayout.filter(q=>q[0]===key).map(q=>q.slice(1))];const mats=locs.map(([x,y,s,a,sy])=>trs(x,y,a,sy?[s,sy,s]:s,land));
    const names=['far','medium','near','ultra'];const lods=[null,null,null,null];
    const first=row.far?0:row.medium?1:2;const g=await loader.loadAsync('./FilmAssets/'+row[names[first]]);lods[first]=treeMeshes(filtered(g.scene),mats.length);if(row.ultra){const u=await loader.loadAsync('./FilmAssets/'+row.ultra);lods[3]=treeMeshes(filtered(u.scene),mats.length,!mobile)}
    treeGroups.push({key,mats,lods,row,names,pending:new Set()});treeRecords.push({key,count:locs.length,lods:names.filter((name,i)=>lods[i])});results.ready.push(key);progress(key);
@@ -70,16 +70,29 @@ export async function addFilmAssets(scene,land,loader,mobile,camera,progress=()=
  }
  // A single small cooking flame; visual scale and position remain modest.
  const firePos=new THREE.Vector3(-3.1,land.H(-3.1,-47.8)+.1,-47.8),flames=[],smoke=[];
- function spriteMap(isSmoke){const c=document.createElement('canvas');c.width=c.height=128;const ctx=c.getContext('2d'),g=ctx.createRadialGradient(64,isSmoke?69:86,1,64,64,61);if(isSmoke){g.addColorStop(0,'rgba(112,111,106,.42)');g.addColorStop(1,'rgba(143,145,145,0)')}else{g.addColorStop(0,'rgba(255,182,61,.84)');g.addColorStop(.42,'rgba(231,92,14,.66)');g.addColorStop(1,'rgba(140,30,0,0)')}ctx.fillStyle=g;ctx.fillRect(0,0,128,128);return new THREE.CanvasTexture(c)}
- const ft=spriteMap(false),st=spriteMap(true);for(let i=0;i<7;i++){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:ft,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));scene.add(s);flames.push(s)}
- for(let i=0;i<10;i++){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:st,transparent:true,depthWrite:false,opacity:.16}));scene.add(s);smoke.push(s)}
- const light=new THREE.PointLight(0xffa34a,.42,3);light.position.copy(firePos);scene.add(light);
- function updateFire(t){for(let i=0;i<flames.length;i++){const f=.72+.25*Math.sin(t*6.2+i*3.1),a=i*2.4;flames[i].position.copy(firePos).add(new THREE.Vector3(.09*Math.cos(a),.13+.08*f,.09*Math.sin(a)));flames[i].scale.set(.11*f,.21*f,1);flames[i].material.opacity=.65+.25*f}for(let i=0;i<smoke.length;i++){const u=(t*.14+i/smoke.length)%1;smoke[i].position.copy(firePos).add(new THREE.Vector3(u*.66,.27+u*1.8,-u*.35));smoke[i].scale.setScalar(.15+u*.57);smoke[i].material.opacity=(1-u)*.20}light.intensity=.43+.10*Math.sin(t*11)}
+ function spriteMap(isSmoke){
+  const c=document.createElement('canvas');c.width=c.height=128;const ctx=c.getContext('2d');
+  if(isSmoke){const g=ctx.createRadialGradient(64,65,2,64,64,60);g.addColorStop(0,'rgba(123,119,113,.60)');g.addColorStop(.36,'rgba(147,143,135,.34)');g.addColorStop(.75,'rgba(165,159,151,.10)');g.addColorStop(1,'rgba(170,167,162,0)');ctx.fillStyle=g;ctx.fillRect(0,0,128,128)}
+  else{const g=ctx.createRadialGradient(62,92,1,64,72,69);g.addColorStop(0,'rgba(255,245,183,1)');g.addColorStop(.23,'rgba(255,196,65,.98)');g.addColorStop(.55,'rgba(240,100,20,.86)');g.addColorStop(.85,'rgba(173,42,7,.35)');g.addColorStop(1,'rgba(103,18,0,0)');ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(28,112);ctx.bezierCurveTo(19,83,59,74,49,38);ctx.bezierCurveTo(45,23,67,13,64,4);ctx.bezierCurveTo(87,40,99,53,88,82);ctx.bezierCurveTo(105,99,80,119,64,119);ctx.bezierCurveTo(48,119,29,117,28,112);ctx.fill();}
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;
+ }
+ const ft=spriteMap(false),st=spriteMap(true);
+ for(let i=0;i<9;i++){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:ft,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));s.renderOrder=4;scene.add(s);flames.push(s)}
+ for(let i=0;i<15;i++){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:st,transparent:true,depthWrite:false,opacity:.22}));s.renderOrder=5;scene.add(s);smoke.push(s)}
+ const ember=[];for(let i=0;i<5;i++){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:ft,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:.36}));s.renderOrder=4;scene.add(s);ember.push(s)}
+ const light=new THREE.PointLight(0xff9d43,.64,3.5);light.position.copy(firePos);scene.add(light);
+ function updateFire(t){
+  for(let i=0;i<flames.length;i++){const f=.74+.19*Math.sin(t*5.6+i*2.71)+.09*Math.sin(t*11.1+i),a=i*2.39,base=.05+.026*(i%3);const h=(.14+.035*(i%4))*f;flames[i].position.copy(firePos).add(new THREE.Vector3(base*Math.cos(a)+.014*Math.sin(t*3+i),h*.50,base*Math.sin(a)));flames[i].scale.set(.10*f,h*1.6,1);flames[i].material.opacity=.55+.25*f;flames[i].material.rotation=.13*Math.sin(t*2.4+i);}
+  for(let i=0;i<ember.length;i++){const a=i*2.4;ember[i].position.copy(firePos).add(new THREE.Vector3(.115*Math.cos(a),.012,.115*Math.sin(a)));ember[i].scale.set(.065,.033,1);ember[i].material.opacity=.27+.15*Math.sin(t*3+i);}
+  for(let i=0;i<smoke.length;i++){const u=(t*.13+i/smoke.length)%1;smoke[i].position.copy(firePos).add(new THREE.Vector3(u*.78+.07*Math.sin(7*u+i),.19+u*1.72,-u*.28+.045*Math.cos(9*u+i)));smoke[i].scale.setScalar(.15+u*.54);smoke[i].material.opacity=(1-u)**1.4*.34;smoke[i].material.rotation=u*.36+.11*Math.sin(i);}
+  light.intensity=.63+.14*Math.sin(t*7.5)+.09*Math.sin(t*13.2);
+ }
  update(camera);
  return {results,treeRecords,viewpoints:[
  {position:[-39,land.H(-39,-13)+1.75,-13],target:[-28,land.H(-28,-10)+.6,-10],fov:45},
  {position:[-54,land.H(-54,-24)+2,-24],target:[-62,land.H(-62,-31)+.1,-31],fov:44}],update,updateFire};
 }
+
 
 
 

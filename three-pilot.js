@@ -1,3 +1,4 @@
+import {makeFlythrough,makeFeatureOrbit} from './authored-tour-v5.js';
 import {addCuratedGroundcover} from './curated-groundcover-v5.js';
 import {addCreekDetailV5} from './creek-detail-v5.js';
 import {addFilmAssets} from './film-assets-v5.js';
@@ -19,13 +20,13 @@ import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {HDRLoader} from 'three/addons/loaders/HDRLoader.js';
 const mobile=matchMedia('(pointer:coarse)').matches||innerWidth<760;
 const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance',preserveDrawingBuffer:true});
-renderer.setSize(innerWidth,innerHeight);let maxPixel=Math.min(devicePixelRatio,mobile?2:1.5),pixelRatio=Math.min(maxPixel,mobile?1.65:1.5);renderer.setPixelRatio(pixelRatio);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.94;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFShadowMap;
+renderer.setSize(innerWidth,innerHeight);let maxPixel=Math.min(devicePixelRatio,mobile?2:1.5),pixelRatio=Math.min(maxPixel,mobile?1.65:1.5);renderer.setPixelRatio(pixelRatio);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.98;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFShadowMap;
 document.body.prepend(renderer.domElement);
 const scene=new THREE.Scene();scene.background=new THREE.Color(0xa7b5bb);scene.fog=new THREE.FogExp2(0xaab9c0,.00105);
 const camera=new THREE.PerspectiveCamera(37,innerWidth/innerHeight,.07,310),control=new OrbitControls(camera,renderer.domElement);control.enableDamping=true;control.dampingFactor=.09;control.maxPolarAngle=Math.PI/2-.018;control.minDistance=.25;control.maxDistance=102;control.target.set(0,2,-35);
-const hemi=new THREE.HemisphereLight(0xc7dceb,0x796b51,.43);scene.add(hemi);
-const sun=new THREE.DirectionalLight(0xffe3b9,3.0);sun.position.set(-68,45,62);sun.target.position.set(0,0,-30);scene.add(sun,sun.target);sun.castShadow=true;Object.assign(sun.shadow.camera,{left:-80,right:80,top:76,bottom:-76,near:1,far:220});sun.shadow.camera.updateProjectionMatrix();sun.shadow.mapSize.set(mobile?2048:4096,mobile?2048:4096);sun.shadow.normalBias=.027;sun.shadow.bias=-.000055;sun.shadow.radius=2.0;
-new HDRLoader().load('coastal.hdr',tex=>{tex.mapping=THREE.EquirectangularReflectionMapping;scene.environment=tex;scene.environmentIntensity=.49;scene.background=tex;scene.backgroundIntensity=.83;});
+const hemi=new THREE.HemisphereLight(0xcbddeb,0x817057,.49);scene.add(hemi);
+const sun=new THREE.DirectionalLight(0xffe5c3,2.75);sun.position.set(-78,50,32);sun.target.position.set(0,0,-30);scene.add(sun,sun.target);sun.castShadow=true;Object.assign(sun.shadow.camera,{left:-80,right:80,top:76,bottom:-76,near:1,far:220});sun.shadow.camera.updateProjectionMatrix();sun.shadow.mapSize.set(mobile?2048:4096,mobile?2048:4096);sun.shadow.normalBias=.027;sun.shadow.bias=-.000055;sun.shadow.radius=2.3;
+new HDRLoader().load('coastal.hdr',tex=>{tex.mapping=THREE.EquirectangularReflectionMapping;scene.environment=tex;scene.environmentIntensity=.53;scene.background=tex;scene.backgroundIntensity=.83;});
 const loader=new GLTFLoader();const ktx=new KTX2Loader().setTranscoderPath('./vendor/addons/libs/basis/').detectSupport(renderer);loader.setKTX2Loader(ktx);loader.setMeshoptDecoder(MeshoptDecoder);await MeshoptDecoder.ready;
 const data=await fetch('native-layout.json').then(r=>r.json());data.forest=await fetch('forest-layout-v5.json').then(r=>r.json());const cams=Object.values(data.cameras);if(mobile){cams[0].target=[-29.2,1.7,-19.9];cams[0].position=[-41.5,4.12,-11.5];cams[1].position=[-7.6,3.85,-35.8];cams[1].target=[4.2,2.20,-43];cams[2].position=[-56,40,29];cams[2].target=[1,1.5,-35];}
 function setView(i){const c=cams[i];camera.position.fromArray(c.position);camera.fov=mobile?Math.max(49,c.fov):c.fov;camera.updateProjectionMatrix();control.target.fromArray(c.target);control.update();last.set(Infinity,Infinity,Infinity);}
@@ -74,14 +75,16 @@ function updateInstances(){
  const shadowMoved=cam.distanceTo(last)>15;last.copy(cam);lastQ.copy(camera.quaternion);if(shadowMoved)renderer.shadowMap.needsUpdate=true;
 }
 renderer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();scene.traverse(o=>{if(o.isMesh||o.isSprite)filterSceneMaterial(o.material,renderer);});renderer.shadowMap.autoUpdate=true;updateInstances();document.getElementById('loading').hidden=true;
-let tour=false,t0=0;const walk=makeWalkingTour(land,mobile,data),audio=makeAmbience(camera,land,document.getElementById('sound'));
-const panel=document.getElementById('panel'),toggle=document.getElementById('menu-toggle'),tourButton=document.getElementById('tour');
+let tour=false,flytour=false,t0=0,orbit=null,orbitT0=0;const walk=makeWalkingTour(land,mobile,data),fly=makeFlythrough(land,mobile),audio=makeAmbience(camera,land,document.getElementById('sound'));
+const panel=document.getElementById('panel'),toggle=document.getElementById('menu-toggle'),tourButton=document.getElementById('tour'),flyButton=document.getElementById('flytour');
 function menu(open){panel.hidden=!open;toggle.setAttribute('aria-expanded',String(open));}
 toggle.onclick=()=>menu(panel.hidden);
-function stopTour(){tour=false;tourButton.setAttribute('aria-pressed','false');tourButton.innerHTML='<span>Haerenga</span><small>Guided tour</small>';}
-document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{stopTour();setView(+b.dataset.view);menu(false);});
-function startTour(){audio.enable();tour=true;t0=performance.now();tourButton.setAttribute('aria-pressed','true');tourButton.innerHTML='<span>Haerenga</span><small>Stop tour</small>';menu(false);}
+function stopTour(){tour=false;flytour=false;orbit=null;fly.reset();tourButton.setAttribute('aria-pressed','false');tourButton.innerHTML='<span>Hīkoi</span><small>Walking tour</small>';flyButton.setAttribute('aria-pressed','false');flyButton.innerHTML='<span>Haerenga ā-rangi</span><small>Flythrough</small>';}
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{stopTour();const i=+b.dataset.view;setView(i);orbit=makeFeatureOrbit(i,camera,control,land,mobile);orbitT0=performance.now();audio.enable();menu(false);});
+function startTour(){stopTour();audio.enable();tour=true;t0=performance.now();tourButton.setAttribute('aria-pressed','true');tourButton.innerHTML='<span>Hīkoi</span><small>Stop walking tour</small>';menu(false);}
 tourButton.onclick=()=>{if(tour)stopTour();else startTour();menu(false);};
+function startFly(){stopTour();audio.enable();flytour=true;t0=performance.now();flyButton.setAttribute('aria-pressed','true');flyButton.innerHTML='<span>Haerenga ā-rangi</span><small>Stop flythrough</small>';menu(false);}
+flyButton.onclick=()=>{if(flytour)stopTour();else startFly();};
 const welcome=document.getElementById('tour-welcome'),seenKey='pa-v5-welcome';
 function markWelcome(){try{localStorage.setItem(seenKey,'yes');}catch{}}
 function closeWelcome(start){audio.enable();markWelcome();welcome.close();if(start)startTour();}
@@ -117,10 +120,12 @@ function adaptResolution(now){sampleFrames++;if(now-sampleStart<2500)return;cons
  if(fastWindows>=3){next=Math.min(maxPixel,pixelRatio+.10);fastWindows=0;}
  if(Math.abs(next-pixelRatio)>.025){pixelRatio=next;renderer.setPixelRatio(pixelRatio);renderer.setSize(innerWidth,innerHeight);}
 }
-function animate(now){requestAnimationFrame(animate);const t=now/1000,dt=(now-prevFrame)/1000;prevFrame=now;windClock.value=t;village.update(t);land.update(t);creekDetail.update(t);audio.update(t);if(tour)walk.update(camera,control,(now-t0)/1000);else{moveCamera(dt);control.update();}if(camera.position.distanceTo(last)>2||camera.quaternion.angleTo(lastQ)>.12)updateInstances();renderer.render(scene,camera);renderer.shadowMap.autoUpdate=false;adaptResolution(now);}
+function animate(now){requestAnimationFrame(animate);const t=now/1000,dt=(now-prevFrame)/1000;prevFrame=now;windClock.value=t;village.update(t);land.update(t);creekDetail.update(t);audio.update(t);if(tour)walk.update(camera,control,(now-t0)/1000);else if(flytour)fly.update(camera,control,(now-t0)/1000);else if(orbit)orbit.update((now-orbitT0)/1000);else{moveCamera(dt);control.update();}if(camera.position.distanceTo(last)>2||camera.quaternion.angleTo(lastQ)>.12)updateInstances();renderer.render(scene,camera);renderer.shadowMap.autoUpdate=false;adaptResolution(now);}
 requestAnimationFrame(animate);
 window.addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
-const gl=renderer.getContext(),ext=gl.getExtension('WEBGL_debug_renderer_info');window.__QA={curatedGroundcover,creekDetail:creekDetail.stats,filmAssets:film.results,renderer:ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):'unknown',ready:true,instances:groups.reduce((s,x)=>s+x.item.instances.length,0),modelGroups:groups.length,tourClearance:walk.qa,landscapeV4,nativeTreesV4,groundFloraV4,maraV4,craftV4,everydayV4,heroTrees,nativeClumps:botanicals.clumps,nativeBlades:botanicals.blades,roofDetails:roofDetail,groundDetails:dressing.count,structuresAdded:village.structuresAdded,artifacts:village.artifacts,dogs:0,stats:()=>({...renderer.info.render,pixelRatio}),view:setView,cameraPosition:()=>camera.position.toArray()};
+const gl=renderer.getContext(),ext=gl.getExtension('WEBGL_debug_renderer_info');window.__QA={curatedGroundcover,creekDetail:creekDetail.stats,filmAssets:film.results,renderer:ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):'unknown',ready:true,instances:groups.reduce((s,x)=>s+x.item.instances.length,0),modelGroups:groups.length,tourClearance:walk.qa,flythrough:fly.qa,motion:()=>tour?'walking':flytour?'flythrough':orbit?'orbit':'free',landscapeV4,nativeTreesV4,groundFloraV4,maraV4,craftV4,everydayV4,heroTrees,nativeClumps:botanicals.clumps,nativeBlades:botanicals.blades,roofDetails:roofDetail,groundDetails:dressing.count,structuresAdded:village.structuresAdded,artifacts:village.artifacts,dogs:0,stats:()=>({...renderer.info.render,pixelRatio}),view:setView,cameraPosition:()=>camera.position.toArray()};
+
+
 
 
 

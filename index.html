@@ -17,7 +17,7 @@
  #panel .view-grid button:hover,#panel .menu-actions button:hover,#panel .menu-actions a:hover{background:#d9f4f01d}
  #panel .view-grid button:focus-visible,#panel .menu-actions button:focus-visible,#panel .menu-actions a:focus-visible,#menu-toggle:focus-visible{outline:2px solid #f5d6a0;outline-offset:2px}
  #panel .menu-actions{display:grid;grid-template-columns:1fr 1fr;gap:5px}
- #panel #tour[aria-pressed="true"],#panel #sound[aria-pressed="true"]{background:#597a66a6;border-color:#9ac6a88f}
+ #panel #tour[aria-pressed="true"],#panel #flytour[aria-pressed="true"],#panel #sound[aria-pressed="true"]{background:#597a66a6;border-color:#9ac6a88f}
  #panel .menu-about{display:block;width:100%}
  #panel .menu-about a{display:flex;flex-direction:row;align-items:center;justify-content:space-between;min-height:44px;padding:6px 10px}
  #panel .menu-about a span{font-size:13px}
@@ -58,9 +58,10 @@
   </div>
  </section>
  <section class="menu-section" aria-labelledby="menu-experience">
-  <h2 id="menu-experience"><span lang="mi">Haerenga me te oro</span> / Tour &amp; sound</h2>
+  <p style="margin:.25rem .25rem .45rem;color:#c6d0c6;font-size:.75rem">Ahiahi / 5 pm</p><h2 id="menu-experience"><span lang="mi">Haerenga me te oro</span> / Tour &amp; sound</h2>
   <div class="menu-actions">
-   <button id="tour" type="button" aria-pressed="false"><span lang="mi">Haerenga</span><small>Guided tour</small></button>
+   <button id="tour" type="button" aria-pressed="false"><span lang="mi">Hīkoi</span><small>Walking tour</small></button>
+   <button id="flytour" type="button" aria-pressed="false"><span lang="mi">Haerenga ā-rangi</span><small>Flythrough</small></button>
    <button id="sound" type="button" aria-pressed="true"><span lang="mi">Oro</span><small>Sound on</small></button>
   </div>
  </section>
@@ -70,5 +71,7 @@
  </section>
 </nav>
 <style>#tour-welcome{color:#eff7f5;border:1px solid #9bb7ba66;background:#142c35f5;border-radius:16px;padding:24px;width:min(380px,calc(100vw - 64px));box-shadow:0 16px 80px #0008;text-align:left;box-sizing:border-box}#tour-welcome::backdrop{background:#0c1a2169;backdrop-filter:blur(2px)}#tour-welcome h1{font-size:25px;margin:0 0 8px}#tour-welcome h1 small{display:block;font-size:14px;font-weight:500;color:#b5d0d0;margin-top:6px}#tour-welcome p{line-height:1.45;color:#d2e1e0;font-size:14px}#tour-welcome .welcome-actions{display:grid;gap:8px;margin-top:18px}#tour-welcome button{min-height:45px;border:1px solid #bdd1cd55;border-radius:9px;font-weight:600;background:#31545a;color:white;text-align:left;padding:12px}#tour-welcome button.secondary{background:#203940}#tour-welcome button small{display:block;font-size:12px;font-weight:400;color:#d2e3e2}</style><dialog id="tour-welcome" aria-labelledby="welcome-title"><h1 id="welcome-title">Nau mai, haere mai<small>Welcome to Pā</small></h1><p>Explore the coastal settlement on a gentle guided walk, or choose your own viewpoint.</p><div class="welcome-actions"><button id="welcome-tour" type="button">Haerenga ārahi<small>Start the guided tour</small></button><button id="welcome-explore" type="button" class="secondary">Tirotiro<small>Explore freely</small></button></div></dialog><div id="loading">Loading the coastal landscape<small id="progress">Preparing 3D assets.</small></div><script type="module" src="three-pilot.js"></script></body></html>
+
+
 
 

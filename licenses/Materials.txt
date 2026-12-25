@@ -6,9 +6,10 @@ Village detail: Te Ara Māori food and gardens, Te Papa hīnaki records. Interpr
 https://teara.govt.nz/en/artwork/40893/communal-gardens-18th-century
 https://collections.tepapa.govt.nz/object/185432
 
-Audio: forest birds, Department of Conservation NZ, CC BY 4.0, https://commons.wikimedia.org/wiki/File:46-tui-morning-chorus.wav (transcoded to Ogg); https://creativecommons.org/licenses/by/4.0/
+Audio: individual native bird recordings (tūī, korimako, pīwakawaka, riroriro, kākā, kea, kererū), Department of Conservation (NZ), Crown copyright / reusable with attribution. https://www.doc.govt.nz/nature/native-animals/birds/bird-songs-and-calls/ ; https://creativecommons.org/licenses/by/4.0/ . Original MP3 recordings, with local in-browser loop selection and spatial mixing. See audio/native/sources.json for recording links.
 Surf: Luftrum, CC BY 3.0, https://commons.wikimedia.org/wiki/File:Oceanwavescrushing.ogg; https://creativecommons.org/licenses/by/3.0/
 Fire: CC0, https://commons.wikimedia.org/wiki/File:Fire_Crackle.wav (transcoded to Ogg).
 Original project contributions: CC0 1.0.
 
 Creek sound: original non-musical procedural turbulence, locally synthesised using Web Audio.
+

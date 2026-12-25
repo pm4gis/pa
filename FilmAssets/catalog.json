@@ -50,8 +50,8 @@
   "Mara_Brush_Screen": "mara-v3b/Mara_Brush_Screen_V3b.glb",
   "Mara_Ground_Drains": "mara-v3b/Mara_Ground_Drains_V3b.glb",
   "Mara_Kumara": {
-    "far": "mara-v3b/Mara_Kumara_Far_V3b.glb",
-    "near": "mara-v3b/Mara_Kumara_V3b.glb"
+    "far": "mara-v3c/Mara_Kumara_Far_V3c.glb",
+    "near": "mara-v3c/Mara_Kumara_V3c.glb"
   },
   "Mara_Native_Margins": "mara-v3b/Mara_Native_Margins_V3b.glb",
   "Mara_Potato_Optional": {

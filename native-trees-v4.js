@@ -27,7 +27,7 @@ export function addNativeTreesV4(scene,land,mobile=false,enhance){
  function face(g,pts,indices,shade,contrast=.14){
   let k=g.p.length/3;for(let j=0;j<pts.length;j++){g.p.push(...pts[j]);color.set(shade).multiplyScalar(rr(1-contrast,1+contrast*.48));g.c.push(color.r,color.g,color.b);}g.i.push(...indices.map(i=>k+i));
  }
- function geom(g){let out=new THREE.BufferGeometry();out.setAttribute('position',new THREE.Float32BufferAttribute(g.p,3));out.setAttribute('color',new THREE.Float32BufferAttribute(g.c,3));out.setIndex(g.i);out.computeVertexNormals();out.computeBoundingSphere();return out;}
+ function geom(g){let out=new THREE.BufferGeometry();out.setAttribute('position',new THREE.Float32BufferAttribute(g.p,3));out.setAttribute('color',new THREE.Float32BufferAttribute(g.c,3));out.setIndex(g.i);if(g.n&&g.n.length===g.p.length)out.setAttribute('normal',new THREE.Float32BufferAttribute(g.n,3));else out.computeVertexNormals();out.computeBoundingSphere();return out;}
  function pick(a){return a[Math.floor(rng()*a.length)];}
  function branch(g,A,B,r0,r1,palette,sides=mobile?5:7){
   const a=new THREE.Vector3(...A),b=new THREE.Vector3(...B),v=b.clone().sub(a).normalize(),u=(Math.abs(v.x)>.88?new THREE.Vector3(0,0,1):new THREE.Vector3(1,0,0)).cross(v).normalize(),w=v.clone().cross(u).normalize();
@@ -40,12 +40,14 @@ export function addNativeTreesV4(scene,land,mobile=false,enhance){
   face(g,pts,[0,1,8,1,2,8,2,3,8,3,4,8,4,5,8,5,6,8,6,7,8,7,0,8],hue,.075);
  }
  function canopyLobe(g,c,rx,ry,rz,palette){
-  // Irregular flattened soft crown sub-volume; leaf geometry overlays the
-  // outer shell when viewed nearby. Average dark foliage prevents see-through flicker.
-  const shape=new THREE.IcosahedronGeometry(1,0),arr=shape.attributes.position;
-  let hue=pick(palette),cv=new THREE.Color(hue).multiplyScalar(.63);
-  for(let i=0;i<arr.count;i+=3){let pts=[];for(let j=0;j<3;j++){let k=i+j,x=arr.getX(k),y=arr.getY(k),z=arr.getZ(k),q=.89+.12*Math.sin(x*8+y*3+z*11);pts.push([c[0]+x*rx*q,c[1]+y*ry*q,c[2]+z*rz*q]);}face(g,pts,[0,1,2],cv,.06);}
-  shape.dispose();
+  // Smooth irregular distant canopy volume. Detailed nearby leaves are
+  // rendered separately; the volume is used only at longer distances.
+  const shape=new THREE.IcosahedronGeometry(1,1),arr=shape.attributes.position;
+  const base=new THREE.Color(pick(palette)).multiplyScalar(.61);g.n??=[];
+  for(let i=0;i<arr.count;i++){let x=arr.getX(i),y=arr.getY(i),z=arr.getZ(i),q=.90+.11*Math.sin(x*8+y*3+z*11);
+   g.p.push(c[0]+x*rx*q,c[1]+y*ry*q,c[2]+z*rz*q);const normal=new THREE.Vector3(x/rx,y/ry,z/rz).normalize();g.n.push(normal.x,normal.y,normal.z);
+   color.copy(base).multiplyScalar(.97+.10*y+.045*Math.sin(x*6+z*4));g.c.push(color.r,color.g,color.b);g.i.push(g.i.length);
+  }shape.dispose();
  }
  function normalTree(k){
   const f=forms[k],b=make(),g=make(),mass=make();
@@ -108,11 +110,11 @@ export function addNativeTreesV4(scene,land,mobile=false,enhance){
  const foliageMat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.88,envMapIntensity:.18,metalness:0,side:THREE.DoubleSide});const massMat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.97,envMapIntensity:.17,metalness:0,side:THREE.FrontSide});
  const counts={species:{},trees:0,triangles:0,meshes:0,references};
  const spots=[
- [[-39,-55,1.02],[41,-70,1.04],[-38,-91,.97],[57,-76,.91],[88,-104,1.26],[-110,-127,1.1]],
+ [[-28,-80,1.02],[41,-70,1.04],[-38,-91,.97],[57,-76,.91],[88,-104,1.26],[-110,-127,1.1]],
  [[-37,-29,.92],[45,-26,.92],[-86,-22,1.02],[65,-24,.93],[91,-41,1.1],[-115,-43,1.26]],
- [[-43,-74,1.12],[42,-58,.93],[-76,-78,1.0],[69,-70,.97],[-108,-61,1.12],[84,-127,1.22]],
+ [[-47,-82,1.12],[42,-58,.93],[-76,-78,1.0],[69,-70,.97],[-108,-61,1.12],[84,-127,1.22]],
  [[-32,-21,.85],[-35,-34,.91],[35,-61,.92],[-33,-86,.92],[48,-88,.96],[-84,-64,1.1],[93,-82,1.1]],
- [[-43,-35,1.04],[-50,-58,1.1],[44,-45,1.03],[-73,-35,.98],[-53,-78,1.1],[-70,-112,1.3],[-50,-102,.86],[83,-52,.95]],
+ [[-43,-35,1.04],[-70,-57,1.1],[44,-45,1.03],[-73,-35,.98],[-53,-78,1.1],[-70,-112,1.3],[-50,-102,.86],[83,-52,.95]],
  [[-48,-91,.95],[66,-93,1.0],[-83,-109,.92],[37,-104,.87],[117,-102,1.0],[-132,-132,1.0]],
  [[-48,-119,1.0],[61,-121,.91],[-91,-147,1.0],[96,-146,.95],[-137,-169,1.08],[136,-181,.92]],
  [[-82,-128,.98],[84,-155,1.07],[-140,-154,.93],[136,-172,.93],[-184,-195,.96],[190,-183,.90]],
@@ -141,5 +143,5 @@ export function addNativeTreesV4(scene,land,mobile=false,enhance){
   counts.triangles+=(geos[0].index.count+geos[1].index.count+(geos[2]?.index.count||0))/3*transforms.length;
   counts.species[names[i]]=transforms.length;counts.trees+=transforms.length;
  }
- counts.update=function(camera){const p=camera.position;let near=0,far=0;for(const set of lodSets){if(!set.mass){set.fill(set.leaves,set.transforms);continue;}const close=[],distant=[];for(const t of set.transforms){if(Math.hypot(t.x-p.x,t.z-p.z)<(mobile?27:42))close.push(t);else distant.push(t);}set.fill(set.leaves,close);set.fill(set.mass,set.transforms);near+=close.length;far+=distant.length;}counts.nearDetailed=near;counts.farCanopy=far;};group.userData.counts=counts;return counts;
+ counts.update=function(camera){const p=camera.position;let near=0,far=0;for(const set of lodSets){if(!set.mass){set.fill(set.leaves,set.transforms);continue;}const close=[],distant=[];for(const t of set.transforms){if(Math.hypot(t.x-p.x,t.z-p.z)<(mobile?34:48))close.push(t);else distant.push(t);}set.fill(set.leaves,close);set.fill(set.mass,distant);near+=close.length;far+=distant.length;}counts.nearDetailed=near;counts.farCanopy=far;};group.userData.counts=counts;return counts;
 }

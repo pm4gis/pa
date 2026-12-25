@@ -48,12 +48,12 @@ export function addLandscapeV4(scene,land,mobile=false){
  {name:'karamū',r:[.35,.80],h:[.50,.91],l:[.105,.17],w:[.52,.71],leaf:[0x457344,0x5b8650,0x709450],arms:8,rough:.81}
  ];
  function heart(g,x,y,z,a,l,w,tilt,shade){let dx=Math.cos(a),dz=Math.sin(a),pt=(u,v,h=0)=>[x+dx*u-dz*v,y+tilt*u+h,z+dz*u+dx*v];let ps=[pt(0,0),pt(l*.16,-w*.37),pt(l*.40,-w*.5),pt(l*.78,-w*.24),pt(l,0),pt(l*.78,w*.24),pt(l*.40,w*.5),pt(l*.16,w*.37),pt(l*.43,0,w*.12)];face(g,ps,shade,[0,1,8,1,2,8,2,3,8,3,4,8,4,5,8,5,6,8,6,7,8,7,0,8]);}
- function shrubLobe(g,c,rad,h,shade){const q=new THREE.IcosahedronGeometry(1,0),P=q.attributes.position,base=new THREE.Color(shade).multiplyScalar(.65);for(let i=0;i<P.count;i+=3){let pts=[];for(let j=0;j<3;j++){let k=i+j,x=P.getX(k),y=P.getY(k),z=P.getZ(k),w=.91+.12*Math.sin(x*7+y*9+z*5);pts.push([c[0]+x*rad*w,c[1]+y*h*w,c[2]+z*rad*w]);}face(g,pts,base,[0,1,2]);}q.dispose();}
+ function shrubLobe(g,c,rad,h,shade){const q=new THREE.IcosahedronGeometry(1,1),P=q.attributes.position,base=new THREE.Color(shade).multiplyScalar(.65);for(let i=0;i<P.count;i+=3){let pts=[];for(let j=0;j<3;j++){let k=i+j,x=P.getX(k),y=P.getY(k),z=P.getZ(k),w=.91+.12*Math.sin(x*7+y*9+z*5);pts.push([c[0]+x*rad*w,c[1]+y*h*w,c[2]+z*rad*w]);}face(g,pts,base,[0,1,2]);}q.dispose();}
  function shrubGeometry(kind){
    const g=geomBuffer(),f=shrubForms[kind],arms=mobile?Math.max(4,f.arms-3):f.arms;
    for(let j=0;j<arms;j++){
     let a=j*tau/arms+rr(-.45,.49),r=rr(...f.r),h=rr(...f.h),lean=kind===0?.15:kind===1?.05:.18;
-    const B=[Math.cos(a)*r*.4,h*.53,Math.sin(a)*r*.4],E=[Math.cos(a)*r+lean,h,Math.sin(a)*r];twig(g,[0,.04,0],B,.036,.018,0x746653);twig(g,B,E,.018,.007,0x746653);shrubLobe(g,E,rr(.19,.35),rr(.16,.27),f.leaf[j%f.leaf.length]);
+    const B=[Math.cos(a)*r*.4,h*.53,Math.sin(a)*r*.4],E=[Math.cos(a)*r+lean,h,Math.sin(a)*r];twig(g,[0,.04,0],B,.036,.018,0x746653);twig(g,B,E,.018,.007,0x746653);shrubLobe(g,E,rr(.12,.22),rr(.11,.18),f.leaf[j%f.leaf.length]);
     const n=mobile?(kind===1?12:8):(kind===1?19:14);
     for(let k=0;k<n;k++){
      const aa=rr(0,tau),dis=Math.sqrt(rng())*rr(.10,.38),x=E[0]+Math.cos(aa)*dis,z=E[2]+Math.sin(aa)*dis,y=E[1]+rr(-.19,.22);

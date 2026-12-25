@@ -7,7 +7,7 @@ A small illustrative coastal pā, created as a proof of concept for interactive 
 - [About](https://pa.pm4gis.nz/about.html)
 
 ## Full runnable scene (v3.0.0)
-The physical-detail pass refines scanned terrain surfaces, botanical geometry, thatch, timber, woven objects, and small-scale ground detail.
+The physical-detail pass refines scanned terrain surfaces, botanical geometry, thatch, timber, woven objects, low wharepuni, a pourewa, plain timber pou, and fish and tuna drying racks.
 
 Download the five standard ZIP archives and extract each into the **same empty folder**. All assets, dependencies and licenses are included.
 
@@ -22,6 +22,6 @@ Download the five standard ZIP archives and extract each into the **same empty f
 Serve the extracted folder using `python -m http.server 8080`, then visit http://localhost:8080. WebGL 2 and a modern browser are required. Menu views and optional ambience are available on mobile and desktop.
 
 ## Reuse
-Original project contributions are dedicated to the public domain under CC0 1.0. Third-party assets retain their respective license terms in [licenses](licenses/). To reconstruct a particular place, obtain appropriate guidance from mana whenua and use appropriately licensed historical records and terrain data. See the text prompt for the full approach.
+Original project contributions are dedicated to the public domain under CC0 1.0. This applies only to the original contributor-held rights, with mātauranga Māori, taonga and culturally held knowledge remaining with their holders. The scene uses plain structural pou rather than detailed whakairo or ancestry-specific imagery. Third-party assets retain their respective license terms in [licenses](licenses/). To reconstruct a particular place, obtain appropriate guidance from mana whenua and use appropriately licensed historical records and terrain data. See the text prompt for the full approach.
 
 Feedback: pm4gis@gmail.com
